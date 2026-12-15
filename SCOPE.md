@@ -30,7 +30,7 @@ SME office tool to stretch limited headcount through repeatable admin automation
 
 ## Positioning
 
-Public site = interactive **portfolio prototype** (no sign-up). Hired work = private **internal company system** including database design/setup — for any region/market.
+Public site = private feature-request portal. A company sends the feature it needs; SpareHand judges feasibility, delivers a service design, and develops it. Ideas are visible only to that company and the studio. The office workspace stays available as a sample.
 
 ## Product rule
 

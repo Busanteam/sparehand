@@ -50,6 +50,15 @@ export default function PrivacyPage() {
           </p>
 
           <h2 className="mt-6 text-lg font-semibold">
+            {ko ? "기능 의뢰" : "Feature requests"}
+          </h2>
+          <p className="text-[var(--muted)]">
+            {ko
+              ? "의뢰 본문은 SpareHand 전용 데이터베이스에만 저장됩니다. 접수 코드는 해시만 남고, 다른 회사의 화면·검색·알림 메일·AI 요청에는 들어가지 않습니다. 알림 메일에는 회사명과 접수 사실만 적습니다. 이 안내는 특허나 변호사가 작성한 비밀유지계약을 대신하지 않습니다."
+              : "Request text is stored only in SpareHand’s dedicated database. We keep a hash of the access code, and we do not put the idea in another company’s screen, search results, notification email, or an AI request. The notification email contains the company name and the fact of submission. This notice is not a patent filing or a lawyer-drafted NDA."}
+          </p>
+
+          <h2 className="mt-6 text-lg font-semibold">
             {ko ? "브라우저에 남는 데이터" : "Browser-local data"}
           </h2>
           <p className="text-[var(--muted)]">

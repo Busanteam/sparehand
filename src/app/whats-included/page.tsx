@@ -49,10 +49,10 @@ export default function WhatsIncludedPage() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/app"
+            href="/request"
             className="rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)]"
           >
-            {s.openApp}
+            {t.ctaStart}
           </Link>
           <Link
             href="/"
@@ -116,10 +116,15 @@ export default function WhatsIncludedPage() {
 
         <section className="mt-12 rounded-2xl border border-[var(--accent)]/25 bg-[var(--accent-soft)] p-6">
           <h2 className="font-[family-name:var(--font-display)] text-xl text-[var(--accent)]">
-            {s.promiseTitle}
+            {t.portal.confidentialityTitle}
           </h2>
-          <p className="mt-2 text-[var(--ink)]/90">{s.promiseBody}</p>
+          <p className="mt-2 text-[var(--ink)]/90">{t.portal.confidentialityBody}</p>
         </section>
+        <p className="mt-10 text-sm text-[var(--muted)]">
+          <Link href="/login" className="text-[var(--accent)] hover:underline">
+            {t.portal.sampleLink}
+          </Link>
+        </p>
       </main>
     </div>
   );

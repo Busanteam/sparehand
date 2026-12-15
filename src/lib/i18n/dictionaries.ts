@@ -1,3 +1,5 @@
+import type { PortalCopy } from "./portal-copy";
+import { portalEn, portalKo } from "./portal-copy";
 import type { Locale } from "./types";
 
 export type HelpBlock = {
@@ -291,24 +293,25 @@ export type Dictionary = {
     newItem: string;
     cancel: string;
   };
+  portal: PortalCopy;
 };
 
 const enAU: Dictionary = {
   brand: "SpareHand",
-  heroEyebrow: "Internal systems sample · SME office",
-  tagline: "Do more office work with the people you already have.",
+  heroEyebrow: "Feature requests, judged and built",
+  tagline: "Tell us the feature your company needs.",
   heroBody:
-    "A working sample of an internal office system: inbox triage, meeting notes, receipt capture and tax-aware quotes — the kind of tool a solo full-stack + AI developer can build for your company.",
-  ctaStart: "Try the sample workspace",
-  ctaScope: "What this sample covers",
+    "SpareHand judges whether it can actually be built, designs the service, and develops it. Your brief stays with your company and SpareHand.",
+  ctaStart: "Send a feature request",
+  ctaScope: "How we judge a request",
   heroSteps: [
-    "Inbox — sort enquiries and draft replies",
-    "Meetings — turn rough notes into clear actions",
-    "Docs — pull totals and tax from receipts",
-    "Quotes — build drafts from your own price list",
+    "Send the feature — who uses it, and how you work today",
+    "We review — feasible, feasible with limits, or not a fit",
+    "You receive the design — modules, screens, data, and phases",
+    "We develop it — after you accept the engagement",
   ],
   heroNote:
-    "No sign-up: this public demo stores sample data in your browser. Hire me to turn it into a private internal system with a proper database for your team.",
+    "The office workspace remains available as a sample from the footer.",
   nav: {
     dashboard: "Dashboard",
     clients: "Clients",
@@ -602,76 +605,64 @@ const enAU: Dictionary = {
     },
   },
   scope: {
-    title: "What SpareHand covers",
-    eyebrow: "Portfolio sample · hire for production",
+    title: "How we judge a request",
+    eyebrow: "Feasibility, then design, then build",
     subtitle:
-      "This public page is a short working sample. Hire me to build a private internal system for your company — including database design and setup.",
+      "Send the feature your company needs. We say whether it can be built, design the service, and develop it. The idea stays private to your company.",
     backHome: "Back to home",
     openApp: "Try the sample",
-    includedTitle: "Included in this sample",
-    includedLead: "These flows already work in the demo and show the shape of a real internal tool.",
-    notIncludedTitle: "Not in this public sample",
+    includedTitle: "What we can design and build",
+    includedLead: "Web products and internal systems we can judge, design, and develop directly.",
+    notIncludedTitle: "What the verdict will call out",
     notIncludedLead:
-      "The live demo keeps data in the browser on purpose. A hired build can add the heavier pieces below.",
+      "If a request depends on these, we say so instead of forcing a poor fit.",
     included: [
       {
-        title: "Sort customer messages",
-        body: "Paste an enquiry and get urgency, category, a reply draft and next steps.",
+        title: "Internal web tools",
+        body: "Workflows your team repeats: requests, reviews, records, and approvals in the browser.",
       },
       {
-        title: "Clean up meeting notes",
-        body: "Turn rough notes into a short summary, decisions and action items.",
+        title: "A private database",
+        body: "Tables, access rules, and storage designed for your company rather than a shared public demo.",
       },
       {
-        title: "Read receipts & paperwork",
-        body: "Upload a photo and pull out supplier, totals, tax and line items for review.",
+        title: "Service design before code",
+        body: "Modules, screens, data, and phases delivered to you before development starts.",
       },
       {
-        title: "Draft quotes with tax",
-        body: "Describe a job and build a draft from your own price list, including demo tax at 10%.",
-      },
-      {
-        title: "Keep your own price list",
-        body: "Manage rates in-app and back them up with a simple spreadsheet file (CSV).",
-      },
-      {
-        title: "Optional email hook-up",
-        body: "Connect tools like Zapier later so new emails can flow into SpareHand.",
-      },
-      {
-        title: "Use your own AI key",
-        body: "Each business connects its own OpenAI (or compatible) key, so AI cost stays with the company that uses it.",
+        title: "Human review of AI drafts",
+        body: "Where a feature uses AI, a person still approves the result before it reaches a customer.",
       },
     ],
     notIncluded: [
       {
-        title: "Shared company database",
-        body: "Not in the public demo — I can design and host Postgres / Supabase (or your preferred DB) for your team.",
-      },
-      {
-        title: "Staff login & roles",
-        body: "Sign-in, permissions and audit history belong in a private internal deployment.",
-      },
-      {
         title: "Desktop screen robots",
-        body: "Software that clicks around Windows apps for you needs a separate specialist setup.",
+        body: "Software that clicks around Windows apps needs a separate specialist setup.",
+      },
+      {
+        title: "Live price scraping",
+        body: "We do not crawl supplier sites. Your own price lists and files stay the source.",
       },
       {
         title: "Deep rebuilds of Monday / ClickUp",
-        body: "Heavy platform rebuilds are a custom project on top of this sample.",
+        body: "Cloning a whole work platform is a different product, and the verdict will say so.",
+      },
+      {
+        title: "Showing one company’s idea to another",
+        body: "Requests are not a public gallery and are not reused as examples for competitors.",
       },
     ],
     promiseTitle: "Our simple rule",
     promiseBody:
       "Every AI result is a draft. A person always reviews before anything is sent to a customer or used for tax paperwork.",
-    hireTitle: "Internal systems & databases",
+    hireTitle: "What you receive",
     hireLead:
-      "SpareHand here is a portfolio prototype: no account required. If you hire me, I build a private internal system for your company and can design, size and set up the database to match how you work.",
+      "After review we deliver a verdict to your private portal. When the request is a fit, we also deliver a service design and then build it.",
     hirePoints: [
-      "Private company workspace (not a public multi-tenant SaaS unless you ask for that)",
-      "Database design: tables, relationships, backups and sensible growth room",
-      "Staff access, roles and secure storage instead of browser-only sample data",
-      "Extend the modules you see here — quotes, rates, inbox, docs — to your real process",
+      "A feasibility verdict: feasible, feasible with limits, or not a fit",
+      "A design for the problem, users, modules, screens, data, and phases",
+      "Development by SpareHand after you accept the engagement",
+      "Your idea is not listed and is not shown to another company",
     ],
   },
   contact: {
@@ -759,24 +750,24 @@ const enAU: Dictionary = {
     newItem: "New item",
     cancel: "Cancel",
   },
+  portal: portalEn,
 };
 
 const ko: Dictionary = {
   brand: "SpareHand",
-  heroEyebrow: "사내 시스템 샘플 · SME 사무",
-  tagline: "지금 있는 인력으로 사무 생산성을 끌어올리세요.",
+  heroEyebrow: "기능 의뢰를 판단하고 구축합니다",
+  tagline: "회사에 필요한 기능을 알려 주세요.",
   heroBody:
-    "사내 사무 시스템의 동작 샘플입니다. 문의 분류, 회의록, 영수증 OCR, 세금 반영 견적까지 — 풀스택·AI 개발자를 고용하면 귀사 업무에 맞춰 이런 시스템을 구축할 수 있습니다.",
-  ctaStart: "샘플 워크스페이스 열기",
-  ctaScope: "이 샘플이 보여주는 것",
+    "SpareHand가 실제로 구현할 수 있는지 판단하고, 서비스를 설계한 뒤 직접 개발합니다. 의뢰 내용은 귀사와 SpareHand만 봅니다.",
+  ctaStart: "기능 의뢰하기",
+  ctaScope: "판단 기준",
   heroSteps: [
-    "문의 — 고객 메시지 분류와 답장 초안",
-    "회의 — 메모를 할 일로 정리",
-    "문서 — 영수증에서 합계·세금 추출",
-    "견적 — 내 단가표로 초안 작성",
+    "기능 전달 — 누가 쓰는지, 지금 어떻게 일하는지",
+    "검토 — 구현 가능, 조건이 있으면 가능, 또는 맞지 않음",
+    "설계안 수령 — 모듈, 화면, 데이터, 구축 단계",
+    "개발 — 의뢰를 수락한 뒤 직접 진행",
   ],
-  heroNote:
-    "회원가입 없이 바로 체험할 수 있습니다(샘플 데이터는 브라우저에 저장). 고용하시면 팀용 사내 시스템과 정식 DB 설계·구축까지 진행합니다.",
+  heroNote: "사무 워크스페이스 샘플은 바닥의 링크에서 열 수 있습니다.",
   nav: {
     dashboard: "대시보드",
     clients: "고객",
@@ -1065,76 +1056,63 @@ const ko: Dictionary = {
     },
   },
   scope: {
-    title: "SpareHand가 보여주는 것",
-    eyebrow: "포트폴리오 샘플 · 고용 시 상용 구축",
+    title: "의뢰를 판단하는 기준",
+    eyebrow: "가능 여부, 설계, 그다음 개발",
     subtitle:
-      "공개 페이지는 짧은 동작 샘플입니다. 고용하시면 귀사 전용 사내 시스템을 만들고, DB 설계·구축까지 함께 진행할 수 있습니다.",
+      "회사에 필요한 기능을 보내 주세요. 구현할 수 있는지 판단하고, 서비스를 설계한 뒤 개발합니다. 아이디어는 귀사만 볼 수 있습니다.",
     backHome: "홈으로",
     openApp: "샘플 써보기",
-    includedTitle: "이 샘플에 포함",
-    includedLead: "데모에서 이미 동작하며, 실제 사내 툴의 형태를 보여 줍니다.",
-    notIncludedTitle: "공개 샘플에는 없음",
-    notIncludedLead:
-      "공개 데모는 의도적으로 브라우저에만 데이터를 둡니다. 고용 빌드에서는 아래를 추가할 수 있습니다.",
+    includedTitle: "설계하고 개발할 수 있는 것",
+    includedLead: "웹 제품과 사내 시스템으로 판단하고, 설계하고, 직접 개발할 수 있는 범위입니다.",
+    notIncludedTitle: "판정에서 한계로 밝힐 것",
+    notIncludedLead: "의뢰가 아래에 기대면, 억지로 맞추지 않고 그렇게 말합니다.",
     included: [
       {
-        title: "고객 메시지 정리",
-        body: "문의를 붙여넣으면 긴급도, 유형, 답장 초안, 다음 할 일을 받습니다.",
+        title: "사내 웹 도구",
+        body: "팀이 반복하는 요청, 검토, 기록, 승인 흐름을 브라우저에서 만듭니다.",
       },
       {
-        title: "회의 메모 정리",
-        body: "거친 메모를 요약·결정사항·할 일로 바꿉니다.",
+        title: "회사 전용 데이터베이스",
+        body: "공개 데모가 아니라, 귀사용 테이블과 접근 규칙을 설계합니다.",
       },
       {
-        title: "영수증·서류 읽기",
-        body: "사진을 올리면 공급처, 합계, 세금, 품목을 추출해 검토할 수 있습니다.",
+        title: "개발 전의 서비스 설계",
+        body: "모듈, 화면, 데이터, 구축 단계를 개발 시작 전에 전달합니다.",
       },
       {
-        title: "세금 포함 견적 초안",
-        body: "작업 설명과 내 단가표로 세금(데모 10%) 포함 견적 초안을 만듭니다.",
-      },
-      {
-        title: "내 단가표 관리",
-        body: "앱에서 단가를 관리하고, 필요하면 스프레드시트 파일(CSV)로 백업합니다.",
-      },
-      {
-        title: "선택적 이메일 연결",
-        body: "나중에 Zapier 등으로 새 메일을 SpareHand로 흘려보낼 수 있습니다.",
-      },
-      {
-        title: "내 AI 키 사용",
-        body: "각 회사가 자체 OpenAI(또는 호환) 키를 연결해, AI 비용은 사용하는 회사가 부담합니다.",
+        title: "사람이 확인하는 AI 초안",
+        body: "기능에 AI가 들어가면, 결과가 고객에게 가기 전에 사람이 승인합니다.",
       },
     ],
     notIncluded: [
-      {
-        title: "회사 공용 데이터베이스",
-        body: "공개 데모에는 없습니다. Postgres / Supabase 등 팀용 DB 설계·호스팅을 구축해 드릴 수 있습니다.",
-      },
-      {
-        title: "직원 로그인·권한",
-        body: "로그인, 역할, 감사 기록은 비공개 사내 배포에서 넣습니다.",
-      },
       {
         title: "데스크톱 화면 로봇",
         body: "윈도우 프로그램을 대신 클릭하는 자동화는 별도 전문 설정이 필요합니다.",
       },
       {
+        title: "실시간 가격 수집",
+        body: "공급사 사이트를 긁지 않습니다. 귀사의 단가와 파일이 기준입니다.",
+      },
+      {
         title: "Monday·ClickUp 깊은 재구축",
-        body: "다른 플랫폼을 깊게 개조하는 작업은 이 샘플 위의의 맞춤 프로젝트입니다.",
+        body: "업무 플랫폼 전체를 복제하는 일은 다른 제품이며, 판정에서 그렇게 말합니다.",
+      },
+      {
+        title: "한 회사의 아이디어를 다른 회사에 보여 주기",
+        body: "의뢰는 공개 목록이 아니며, 경쟁사 사례로 재사용하지 않습니다.",
       },
     ],
     promiseTitle: "우리의 간단한 원칙",
     promiseBody:
       "AI 결과는 모두 초안입니다. 고객에게 보내거나 세무 서류로 쓰기 전에 사람이 반드시 확인합니다.",
-    hireTitle: "사내 시스템 · DB 구축",
+    hireTitle: "받게 되는 것",
     hireLead:
-      "지금 보시는 SpareHand는 포트폴리오용 프로토타입이며 회원가입이 필요 없습니다. 고용하시면 귀사 전용 사내 시스템을 만들고, 업무에 맞는 DB 설계·용량·구축까지 진행할 수 있습니다.",
+      "검토 뒤 비공개 포털로 판정을 전달합니다. 맞는 의뢰에는 서비스 설계안을 전달하고, 이어서 개발합니다.",
     hirePoints: [
-      "회사 내부용 워크스페이스 (요청 시에만 공개형 SaaS로 확장)",
-      "DB 설계: 테이블·관계·백업·성장 여유까지",
-      "직원 접근·권한·안전한 저장 (브라우저 샘플 데이터 대신)",
-      "견적·단가·문의·문서 등 샘플 모듈을 실제 업무 흐름에 맞게 확장",
+      "구현 가능, 조건이 있으면 가능, 또는 맞지 않음",
+      "해결할 일, 사용자, 모듈, 화면, 데이터, 구축 단계가 담긴 설계안",
+      "의뢰를 수락한 뒤 SpareHand가 직접 개발",
+      "아이디어는 목록에 올리지 않고 다른 회사에 보여 주지 않음",
     ],
   },
   contact: {
@@ -1222,6 +1200,7 @@ const ko: Dictionary = {
     newItem: "새 항목",
     cancel: "취소",
   },
+  portal: portalKo,
 };
 
 export const dictionaries: Record<Locale, Dictionary> = {
