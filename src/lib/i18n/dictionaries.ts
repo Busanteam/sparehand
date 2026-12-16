@@ -27,6 +27,26 @@ export type Dictionary = {
     yesTitle: string;
     noTitle: string;
     privateTitle: string;
+    navExamples: string;
+    examplesTitle: string;
+    examplesLead: string;
+  };
+  examples: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    before: string;
+    after: string;
+    missing: string;
+    limitLabel: string;
+    items: {
+      id: string;
+      title: string;
+      why: string;
+      before: string[];
+      after: { label: string; value: string; missing?: boolean }[];
+      limit: string;
+    }[];
   };
   nav: {
     dashboard: string;
@@ -334,6 +354,91 @@ const enAU: Dictionary = {
     yesTitle: "We design and build",
     noTitle: "We will say it is not a fit",
     privateTitle: "Your request is not a public brief",
+    navExamples: "Examples",
+    examplesTitle: "Work with a low chance of going wrong",
+    examplesLead:
+      "These are fixed examples of the record a customer would see. The incoming note can be messy. The saved record is not, and a person checks it before it is sent.",
+  },
+  examples: {
+    eyebrow: "What a customer can see",
+    title: "Examples we can build with little surprise",
+    lead:
+      "The customer’s form and each employee’s notes will not match. SpareHand does not force them to. It keeps one internal record, leaves out anything the source never said, and waits for a person to approve it.",
+    before: "What arrived",
+    after: "The record we keep",
+    missing: "Not in the source",
+    limitLabel: "Where this stops",
+    items: [
+      {
+        id: "enquiry",
+        title: "Three different enquiries, one record",
+        why: "The channels differ. The fields the office keeps do not.",
+        before: [
+          "Email: Hi, this is Park at Han River Fit-out. Can someone price the lobby lighting? Call me tomorrow.",
+          "Message: lobby lights quote asap — Park",
+          "Phone note: Park called. Lighting. No number written down.",
+        ],
+        after: [
+          { label: "Who", value: "Park, Han River Fit-out" },
+          { label: "Ask", value: "Price the lobby lighting" },
+          { label: "Urgency", value: "High — they asked for tomorrow" },
+          { label: "Phone", value: "Not in the source", missing: true },
+          { label: "Reply", value: "Draft only. Nothing is sent." },
+        ],
+        limit: "We do not send the reply or file it in a customer list until someone confirms the missing phone number.",
+      },
+      {
+        id: "meeting",
+        title: "Three staff notes of one meeting",
+        why: "People write differently. The decision list is still one list.",
+        before: [
+          "Mina: agreed to send the revised drawing Friday. Jun checks the site Monday.",
+          "Jun: drawing this week. I’ll visit the site. Mina said Friday?",
+          "Office: meeting done. someone does the drawing.",
+        ],
+        after: [
+          { label: "Decision", value: "Send a revised drawing" },
+          { label: "Owner", value: "Mina, named in her note" },
+          { label: "Due", value: "Friday — Jun’s note only says this week. Needs a check." },
+          { label: "Site visit", value: "Jun, Monday" },
+          { label: "Unassigned work", value: "The office note names no one", missing: true },
+        ],
+        limit: "When two notes disagree, we show both. We do not pick a winner.",
+      },
+      {
+        id: "quote",
+        title: "A quote from your own price list",
+        why: "The money is calculated from your rates. The wording stays a draft.",
+        before: [
+          "Job: replace 12 lobby downlights, supply and fit.",
+          "Your rate: downlight supply $48, fit-off $35 each. Tax 10%.",
+        ],
+        after: [
+          { label: "Supply", value: "12 × $48.00 = $576.00" },
+          { label: "Fit-off", value: "12 × $35.00 = $420.00" },
+          { label: "Tax", value: "$99.60 at 10%" },
+          { label: "Total", value: "$1,095.60" },
+          { label: "Status", value: "Draft for review. Not sent." },
+        ],
+        limit: "We do not look up a supplier’s live price. If the rate is not on your list, the line stays blank.",
+      },
+      {
+        id: "shop",
+        title: "A shop on Cafe24",
+        why: "The storefront is ours to design. Payment, hosting, and order records stay on Cafe24.",
+        before: [
+          "Today: a Cafe24 shop with the default skin. Products, checkout, and shipping already run there.",
+          "Wanted: a clearer product page, a staff view of today’s orders, and a simple restock note.",
+        ],
+        after: [
+          { label: "Product page", value: "Photos, options, and price from Cafe24" },
+          { label: "Checkout", value: "Cafe24’s existing payment. We do not replace it." },
+          { label: "Staff view", value: "Today’s paid orders and items to pack" },
+          { label: "Restock", value: "A note when stock is low. A person confirms before ordering." },
+        ],
+        limit: "A new mall with its own payment company, tax receipts, and delivery tracking is a different project. We do not treat that as a small, low-risk build.",
+      },
+    ],
   },
   nav: {
     dashboard: "Dashboard",
@@ -645,6 +750,10 @@ const enAU: Dictionary = {
         body: "Workflows your team repeats: requests, reviews, records, and approvals in the browser.",
       },
       {
+        title: "A Cafe24 shopfront",
+        body: "Product pages and a staff order view on a Cafe24 shop. Checkout, hosting, and order records stay on Cafe24.",
+      },
+      {
         title: "A private database",
         body: "Tables, access rules, and storage designed for your company rather than a shared public demo.",
       },
@@ -673,6 +782,10 @@ const enAU: Dictionary = {
       {
         title: "Showing one company’s idea to another",
         body: "Requests are not a public gallery and are not reused as examples for competitors.",
+      },
+      {
+        title: "A mall with its own payment system",
+        body: "Replacing Cafe24’s checkout, tax invoices, and delivery tracking is a larger build, and the verdict will say so.",
       },
     ],
     promiseTitle: "Our simple rule",
@@ -802,6 +915,91 @@ const ko: Dictionary = {
     yesTitle: "설계하고 개발합니다",
     noTitle: "맞지 않으면 그렇게 말합니다",
     privateTitle: "의뢰는 공개 제안서가 아닙니다",
+    navExamples: "예시",
+    examplesTitle: "문제가 덜 생기는 일",
+    examplesLead:
+      "고객이 보게 되는 기록의 예시입니다. 들어온 글은 제각각이어도 되고, 저장되는 항목은 정해져 있습니다. 밖으로 나가기 전에 사람이 확인합니다.",
+  },
+  examples: {
+    eyebrow: "고객이 보는 예시",
+    title: "만들어서 문제가 덜 생기는 일",
+    lead:
+      "고객의 폼과 직원마다의 회의 메모는 같지 않습니다. SpareHand는 그것을 억지로 맞추지 않습니다. 회사 안에 남는 기록만 일정하게 만들고, 원문에 없는 내용은 비워 두며, 사람이 확인한 뒤에만 내보냅니다.",
+    before: "들어온 글",
+    after: "남기는 기록",
+    missing: "원문에 없음",
+    limitLabel: "여기서 멈춥니다",
+    items: [
+      {
+        id: "enquiry",
+        title: "형태가 다른 문의 세 건, 기록은 하나",
+        why: "들어온 경로는 달라도, 사무실이 남기는 항목은 같습니다.",
+        before: [
+          "메일: 한강 인테리어 박입니다. 로비 조명 견적 가능한가요? 내일 전화 주세요.",
+          "메시지: 로비 조명 견적 급함 — 박",
+          "전화 메모: 박 씨 전화. 조명. 번호는 안 적힘.",
+        ],
+        after: [
+          { label: "누구", value: "한강 인테리어 박" },
+          { label: "요청", value: "로비 조명 견적" },
+          { label: "긴급", value: "높음 — 내일을 말함" },
+          { label: "전화", value: "원문에 없음", missing: true },
+          { label: "답장", value: "초안만 있음. 보내지 않음." },
+        ],
+        limit: "빠진 전화번호를 사람이 확인하기 전에는 답장을 보내거나 고객 대장에 넣지 않습니다.",
+      },
+      {
+        id: "meeting",
+        title: "한 회의를 세 사람이 적은 메모",
+        why: "글 습관은 달라도, 결정 목록은 하나입니다.",
+        before: [
+          "미나: 수정 도면은 금요일에 보내기로 함. 준이 월요일에 현장 확인.",
+          "준: 도면은 이번 주. 현장은 내가 감. 미나는 금요일이라고 했나?",
+          "사무실: 회의 끝. 도면은 누군가 함.",
+        ],
+        after: [
+          { label: "결정", value: "수정 도면을 보낸다" },
+          { label: "담당", value: "미나. 미나 메모에 이름이 있음" },
+          { label: "기한", value: "금요일 — 준의 메모는 이번 주. 확인이 필요함." },
+          { label: "현장", value: "준, 월요일" },
+          { label: "담당 없는 일", value: "사무실 메모에는 이름이 없음", missing: true },
+        ],
+        limit: "두 메모가 다르면 둘 다 보여 줍니다. 어느 쪽이 맞는지 자동으로 정하지 않습니다.",
+      },
+      {
+        id: "quote",
+        title: "회사 단가표로 만드는 견적",
+        why: "금액은 단가표로 계산합니다. 문장은 초안으로 남습니다.",
+        before: [
+          "작업: 로비 다운라이트 12개 교체. 자재와 설치.",
+          "단가: 다운라이트 자재 48달러, 설치 35달러. 세금 10%.",
+        ],
+        after: [
+          { label: "자재", value: "12 × $48.00 = $576.00" },
+          { label: "설치", value: "12 × $35.00 = $420.00" },
+          { label: "세금", value: "10%로 $99.60" },
+          { label: "합계", value: "$1,095.60" },
+          { label: "상태", value: "검토용 초안. 보내지 않음." },
+        ],
+        limit: "공급사 실시간 가격은 찾지 않습니다. 단가표에 없는 항목은 빈칸으로 둡니다.",
+      },
+      {
+        id: "shop",
+        title: "카페24 위의 쇼핑몰",
+        why: "화면은 우리가 맞춥니다. 결제, 호스팅, 주문 기록은 카페24에 둡니다.",
+        before: [
+          "지금: 기본 스킨인 카페24 쇼핑몰. 상품, 결제, 배송은 이미 거기서 돌아갑니다.",
+          "원함: 상품 페이지를 더 분명하게, 오늘 주문 목록을 직원이 보게, 재고가 줄면 메모.",
+        ],
+        after: [
+          { label: "상품 페이지", value: "사진, 옵션, 가격은 카페24에 있는 것을 씀" },
+          { label: "결제", value: "카페24에 연결된 기존 결제. 바꾸지 않음." },
+          { label: "직원 화면", value: "오늘 결제된 주문과 포장할 상품" },
+          { label: "재고", value: "줄어들면 메모. 발주는 사람이 확인한 뒤." },
+        ],
+        limit: "결제사, 세금계산서, 배송 조회까지 새로 만드는 쇼핑몰은 다른 일입니다. 그것을 작고 안정적인 구축으로 보지 않습니다.",
+      },
+    ],
   },
   nav: {
     dashboard: "대시보드",
@@ -1107,6 +1305,10 @@ const ko: Dictionary = {
         body: "팀이 반복하는 요청, 검토, 기록, 승인 흐름을 브라우저에서 만듭니다.",
       },
       {
+        title: "카페24 쇼핑몰 화면",
+        body: "카페24 상점의 상품 페이지와 직원용 주문 화면. 결제, 호스팅, 주문 기록은 카페24에 둡니다.",
+      },
+      {
         title: "회사 전용 데이터베이스",
         body: "공개 데모가 아니라, 귀사용 테이블과 접근 규칙을 설계합니다.",
       },
@@ -1135,6 +1337,10 @@ const ko: Dictionary = {
       {
         title: "한 회사의 아이디어를 다른 회사에 보여 주기",
         body: "의뢰는 공개 목록이 아니며, 경쟁사 사례로 재사용하지 않습니다.",
+      },
+      {
+        title: "결제까지 새로 만드는 쇼핑몰",
+        body: "카페24의 결제, 세금계산서, 배송 조회를 대체하는 일은 더 큰 구축이며, 판정에서 그렇게 말합니다.",
       },
     ],
     promiseTitle: "우리의 간단한 원칙",

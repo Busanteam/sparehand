@@ -54,6 +54,11 @@ html {
   min-height: 100%;
 }
 
+html[lang="ko"] body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 body {
   min-height: 100%;
   /* Solid base on both html + body so long pages (e.g. EN copy) never show a seam. */
