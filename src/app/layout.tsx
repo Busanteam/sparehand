@@ -80,6 +80,8 @@ const themeInitScript = `
     const dark = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const locale = document.cookie.split("; ").find((row) => row.startsWith("sparehand_locale="));
+    if (locale && locale.split("=")[1] === "ko") document.documentElement.lang = "ko";
   } catch (_) {}
 })();
 `;

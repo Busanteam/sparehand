@@ -32,7 +32,9 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en-AU");
 
   useEffect(() => {
-    setLocaleState(readCookieLocale());
+    const next = readCookieLocale();
+    setLocaleState(next);
+    document.documentElement.lang = next === "ko" ? "ko" : "en-AU";
   }, []);
 
   const setLocale = useCallback((next: Locale) => {

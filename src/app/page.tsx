@@ -35,6 +35,9 @@ export default function HomePage() {
           <a href="#range" className="hover:text-[var(--ink)]">
             {c.navRange}
           </a>
+          <Link href="/examples" className="hover:text-[var(--ink)]">
+            {c.navExamples}
+          </Link>
           <Link href="/request" className="hover:text-[var(--ink)]">
             {t.ctaStart}
           </Link>
@@ -159,6 +162,26 @@ export default function HomePage() {
               {t.scope.title}
             </Link>
           </p>
+        </section>
+
+        <section id="examples" className="mx-auto max-w-6xl px-6 pb-16">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight sm:text-4xl">
+            {c.examplesTitle}
+          </h2>
+          <p className="mt-3 max-w-2xl text-[var(--muted)]">{c.examplesLead}</p>
+          <ul className="mt-8 grid gap-4 lg:grid-cols-3">
+            {t.examples.items.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={`/examples#${item.id}`}
+                  className="block h-full rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 hover:border-[var(--accent)]"
+                >
+                  <p className="font-semibold text-[var(--ink)]">{item.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.why}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <ContactForm />
