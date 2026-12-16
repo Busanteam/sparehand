@@ -30,6 +30,8 @@ export type Dictionary = {
     navExamples: string;
     examplesTitle: string;
     examplesLead: string;
+    upkeepTitle: string;
+    upkeepLead: string;
   };
   examples: {
     eyebrow: string;
@@ -39,7 +41,17 @@ export type Dictionary = {
     after: string;
     missing: string;
     limitLabel: string;
+    upkeepTitle: string;
+    upkeepLead: string;
     items: {
+      id: string;
+      title: string;
+      why: string;
+      before: string[];
+      after: { label: string; value: string; missing?: boolean }[];
+      limit: string;
+    }[];
+    upkeep: {
       id: string;
       title: string;
       why: string;
@@ -234,6 +246,9 @@ export type Dictionary = {
     notIncludedLead: string;
     included: { title: string; body: string }[];
     notIncluded: { title: string; body: string }[];
+    upkeepTitle: string;
+    upkeepLead: string;
+    upkeep: { title: string; body: string }[];
     promiseTitle: string;
     promiseBody: string;
     hireTitle: string;
@@ -358,6 +373,9 @@ const enAU: Dictionary = {
     examplesTitle: "Work with a low chance of going wrong",
     examplesLead:
       "These are fixed examples of the record a customer would see. The incoming note can be messy. The saved record is not, and a person checks it before it is sent.",
+    upkeepTitle: "Possible, and it needs upkeep",
+    upkeepLead:
+      "We can build these too. When the other company’s screen or website changes, fixing the program is part of the work.",
   },
   examples: {
     eyebrow: "What a customer can see",
@@ -368,6 +386,9 @@ const enAU: Dictionary = {
     after: "The record we keep",
     missing: "Not in the source",
     limitLabel: "Where this stops",
+    upkeepTitle: "Possible, and it needs upkeep",
+    upkeepLead:
+      "The first version can be written. It keeps working only while the other side stays the same. When a window or a page changes, we update the program.",
     items: [
       {
         id: "enquiry",
@@ -437,6 +458,40 @@ const enAU: Dictionary = {
           { label: "Restock", value: "A note when stock is low. A person confirms before ordering." },
         ],
         limit: "A new mall with its own payment company, tax receipts, and delivery tracking is a different project. We do not treat that as a small, low-risk build.",
+      },
+    ],
+    upkeep: [
+      {
+        id: "screen",
+        title: "A helper that clicks a Windows screen",
+        why: "We can program the clicks. When that program moves a button, the clicks are updated.",
+        before: [
+          "The accounts program has no export.",
+          "Staff open three screens each morning and copy yesterday’s invoices by hand.",
+        ],
+        after: [
+          { label: "Where it runs", value: "On the office computer, with permission to use that program" },
+          { label: "What it does", value: "Opens the daily report, copies the rows, and saves a file" },
+          { label: "Check", value: "A person looks at the file before anyone uses it" },
+          { label: "When it stops", value: "The other company’s screen moved a button", missing: true },
+        ],
+        limit: "Building it is possible. Each later screen change is follow-up work, not a one-time delivery.",
+      },
+      {
+        id: "prices",
+        title: "A price collector",
+        why: "We can read a page and store the number. When that page changes, the collector is updated.",
+        before: [
+          "Every Monday someone copies five supplier prices into a sheet.",
+          "The pages are public product pages the company is allowed to read.",
+        ],
+        after: [
+          { label: "Source", value: "The supplier pages you name" },
+          { label: "Record", value: "Product, price, and the time it was read" },
+          { label: "If the page fails", value: "The price stays empty. An old number is not reused.", missing: true },
+          { label: "Before it replaces your rates", value: "A person accepts the numbers" },
+        ],
+        limit: "We can build the collector. If a site forbids automatic reading, we do not collect it. A changed page is follow-up work.",
       },
     ],
   },
@@ -766,15 +821,20 @@ const enAU: Dictionary = {
         body: "Where a feature uses AI, a person still approves the result before it reaches a customer.",
       },
     ],
+    upkeepTitle: "We can build it, and upkeep follows",
+    upkeepLead:
+      "These programs work against someone else’s screen or website. When that side changes, we update them.",
+    upkeep: [
+      {
+        title: "Clicking through a Windows program",
+        body: "We can write the clicks for a program that has no export. When its window changes, those clicks need a fix.",
+      },
+      {
+        title: "Reading prices from a website",
+        body: "We can collect prices from pages you are allowed to read. When the page changes, the collector needs a fix. A site that forbids automatic reading stays out.",
+      },
+    ],
     notIncluded: [
-      {
-        title: "Desktop screen robots",
-        body: "Software that clicks around Windows apps needs a separate specialist setup.",
-      },
-      {
-        title: "Live price scraping",
-        body: "We do not crawl supplier sites. Your own price lists and files stay the source.",
-      },
       {
         title: "Deep rebuilds of Monday / ClickUp",
         body: "Cloning a whole work platform is a different product, and the verdict will say so.",
@@ -919,6 +979,9 @@ const ko: Dictionary = {
     examplesTitle: "문제가 덜 생기는 일",
     examplesLead:
       "고객이 보게 되는 기록의 예시입니다. 들어온 글은 제각각이어도 되고, 저장되는 항목은 정해져 있습니다. 밖으로 나가기 전에 사람이 확인합니다.",
+    upkeepTitle: "가능하고, 고침이 따릅니다",
+    upkeepLead:
+      "이것도 만들 수 있습니다. 상대 회사의 화면이나 웹사이트가 바뀌면 프로그램을 고치는 일이 따릅니다.",
   },
   examples: {
     eyebrow: "고객이 보는 예시",
@@ -929,6 +992,9 @@ const ko: Dictionary = {
     after: "남기는 기록",
     missing: "원문에 없음",
     limitLabel: "여기서 멈춥니다",
+    upkeepTitle: "가능하고, 고침이 따릅니다",
+    upkeepLead:
+      "첫 버전은 만들 수 있습니다. 상대가 그대로인 동안 동작합니다. 창이나 페이지가 바뀌면 프로그램을 고칩니다.",
     items: [
       {
         id: "enquiry",
@@ -998,6 +1064,40 @@ const ko: Dictionary = {
           { label: "재고", value: "줄어들면 메모. 발주는 사람이 확인한 뒤." },
         ],
         limit: "결제사, 세금계산서, 배송 조회까지 새로 만드는 쇼핑몰은 다른 일입니다. 그것을 작고 안정적인 구축으로 보지 않습니다.",
+      },
+    ],
+    upkeep: [
+      {
+        id: "screen",
+        title: "윈도우 화면을 누르는 도우미",
+        why: "클릭은 프로그래밍할 수 있습니다. 그 프로그램이 버튼을 옮기면 클릭을 다시 맞춥니다.",
+        before: [
+          "회계 프로그램에 내보내기가 없습니다.",
+          "직원은 매일 아침 화면 세 곳을 열어 어제 송장을 손으로 옮깁니다.",
+        ],
+        after: [
+          { label: "실행 위치", value: "사무실 컴퓨터. 그 프로그램을 쓸 권한이 있는 곳" },
+          { label: "하는 일", value: "일일 리포트를 열고, 행을 복사하고, 파일로 저장" },
+          { label: "확인", value: "사람이 파일을 본 뒤에만 사용" },
+          { label: "멈추는 때", value: "상대 회사 화면에서 버튼이 옮겨짐", missing: true },
+        ],
+        limit: "만드는 것은 가능합니다. 이후의 화면 변경은 한 번 납품으로 끝나지 않고, 이어서 고치는 일입니다.",
+      },
+      {
+        id: "prices",
+        title: "가격 수집",
+        why: "페이지를 읽어 숫자를 저장할 수 있습니다. 그 페이지가 바뀌면 수집 프로그램을 고칩니다.",
+        before: [
+          "매주 월요일, 누군가 공급사 다섯 곳의 가격을 표에 옮깁니다.",
+          "그 페이지는 회사가 읽어도 되는 공개 상품 페이지입니다.",
+        ],
+        after: [
+          { label: "출처", value: "지정한 공급사 페이지" },
+          { label: "기록", value: "상품, 가격, 읽은 시각" },
+          { label: "페이지가 안 열리면", value: "가격은 빈칸. 예전 숫자를 다시 쓰지 않음.", missing: true },
+          { label: "단가표를 바꾸기 전", value: "사람이 숫자를 수락" },
+        ],
+        limit: "수집 프로그램은 만들 수 있습니다. 자동 수집을 금하는 사이트는 읽지 않습니다. 페이지가 바뀌면 이어서 고칩니다.",
       },
     ],
   },
@@ -1321,15 +1421,19 @@ const ko: Dictionary = {
         body: "기능에 AI가 들어가면, 결과가 고객에게 가기 전에 사람이 승인합니다.",
       },
     ],
+    upkeepTitle: "만들 수 있고, 고침이 따릅니다",
+    upkeepLead: "다른 회사의 화면이나 웹사이트를 상대로 동작합니다. 그쪽이 바뀌면 프로그램을 고칩니다.",
+    upkeep: [
+      {
+        title: "윈도우 프로그램을 대신 클릭",
+        body: "내보내기가 없는 프로그램의 클릭을 작성할 수 있습니다. 그 창이 바뀌면 클릭을 다시 맞춥니다.",
+      },
+      {
+        title: "웹사이트에서 가격 읽기",
+        body: "읽어도 되는 페이지의 가격은 수집할 수 있습니다. 페이지가 바뀌면 수집 프로그램을 고칩니다. 자동 수집을 금하는 사이트는 제외합니다.",
+      },
+    ],
     notIncluded: [
-      {
-        title: "데스크톱 화면 로봇",
-        body: "윈도우 프로그램을 대신 클릭하는 자동화는 별도 전문 설정이 필요합니다.",
-      },
-      {
-        title: "실시간 가격 수집",
-        body: "공급사 사이트를 긁지 않습니다. 귀사의 단가와 파일이 기준입니다.",
-      },
       {
         title: "Monday·ClickUp 깊은 재구축",
         body: "업무 플랫폼 전체를 복제하는 일은 다른 제품이며, 판정에서 그렇게 말합니다.",

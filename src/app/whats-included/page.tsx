@@ -96,6 +96,22 @@ export default function WhatsIncludedPage() {
         </section>
 
         <section className="mt-12">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl">{s.upkeepTitle}</h2>
+          <p className="mt-2 text-[var(--muted)]">{s.upkeepLead}</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {s.upkeep.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
+              >
+                <h3 className="font-semibold text-[var(--ink)]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-12">
           <h2 className="font-[family-name:var(--font-display)] text-2xl">{s.notIncludedTitle}</h2>
           <p className="mt-2 text-[var(--muted)]">{s.notIncludedLead}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
