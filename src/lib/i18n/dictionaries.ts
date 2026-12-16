@@ -60,6 +60,14 @@ export type Dictionary = {
       limit: string;
     }[];
   };
+  offer: {
+    title: string;
+    lead: string;
+    groups: {
+      title: string;
+      items: { title: string; body: string }[];
+    }[];
+  };
   nav: {
     dashboard: string;
     clients: string;
@@ -427,6 +435,39 @@ const enAU: Dictionary = {
         limit: "When two notes disagree, we show both. We do not pick a winner.",
       },
       {
+        id: "receipt",
+        title: "A receipt photo, checked by a person",
+        why: "The photo can start the record. Unclear numbers stay marked.",
+        before: [
+          "A supplier invoice photo. The vendor and the total are clear.",
+          "The tax line is faint.",
+        ],
+        after: [
+          { label: "Supplier", value: "Northside Electrical" },
+          { label: "Date", value: "12 March" },
+          { label: "Total", value: "$860.00" },
+          { label: "Tax", value: "Faint on the page. A person checks it.", missing: true },
+          { label: "Status", value: "Draft. Not entered in the books." },
+        ],
+        limit: "We do not post the figures to accounting until someone confirms the faint tax line.",
+      },
+      {
+        id: "approval",
+        title: "An approval with a name attached",
+        why: "The path is fixed: submitted, reviewed, approved. The person is stored.",
+        before: [
+          "Jobs are approved in chat. Later nobody can say who agreed.",
+        ],
+        after: [
+          { label: "Request", value: "Replace the lobby lights" },
+          { label: "Submitted", value: "Office, Monday" },
+          { label: "Reviewed", value: "Sam, Tuesday" },
+          { label: "Approved", value: "Alex, Tuesday" },
+          { label: "Stored", value: "In that company’s own records" },
+        ],
+        limit: "Approval is a record of what a person did. The system does not approve work by itself.",
+      },
+      {
         id: "quote",
         title: "A quote from your own price list",
         why: "The money is calculated from your rates. The wording stays a draft.",
@@ -492,6 +533,60 @@ const enAU: Dictionary = {
           { label: "Before it replaces your rates", value: "A person accepts the numbers" },
         ],
         limit: "We can build the collector. If a site forbids automatic reading, we do not collect it. A changed page is follow-up work.",
+      },
+    ],
+  },
+  offer: {
+    title: "What we can build",
+    lead: "Every item below is work we can actually design and develop. The record, the shop, or the program is specific. Anything that leaves the company waits for a person.",
+    groups: [
+      {
+        title: "Enquiries and records",
+        items: [
+          { title: "One record from many channels", body: "Email, a short message, and a phone note become the same fields: who, what they asked, and how urgent it is." },
+          { title: "Blank when the source is silent", body: "A phone number or address that nobody wrote stays empty. We do not invent it." },
+          { title: "Reply drafts", body: "A draft can be prepared. It is sent only after a person confirms it." },
+        ],
+      },
+      {
+        title: "Quotes, rates, and paperwork",
+        items: [
+          { title: "Quotes from your price list", body: "Line totals and tax are calculated from the rates you keep. The PDF is a draft until you send it." },
+          { title: "Spreadsheet files", body: "Rates and accepted quotes move in and out as CSV files. This is a file exchange, not a live link to Excel." },
+          { title: "Receipt and invoice photos", body: "A photo can yield supplier, date, total, and tax for review. Unclear figures stay marked for a person to check." },
+        ],
+      },
+      {
+        title: "Meetings and approvals",
+        items: [
+          { title: "Several notes, one decision list", body: "People may write differently. Decisions and tasks are gathered once. If two notes disagree, both stay visible." },
+          { title: "Owners only when named", body: "A task gets an owner or a date only when a note actually names them." },
+          { title: "Approval with a name", body: "A request can move from submitted to reviewed to approved, with the person who approved it stored." },
+        ],
+      },
+      {
+        title: "Shops",
+        items: [
+          { title: "Cafe24 product pages", body: "We can reshape how products, options, and prices from Cafe24 are shown." },
+          { title: "A staff view of today’s orders", body: "Paid orders and items to pack can be listed for the people who fulfil them." },
+          { title: "Checkout stays on Cafe24", body: "Payment, hosting, and the order record remain Cafe24’s. We do not replace them in this work." },
+        ],
+      },
+      {
+        title: "A private system for one company",
+        items: [
+          { title: "Staff sign-in and roles", body: "People in the company see the work that matches their role." },
+          { title: "Customers and job sites", body: "A customer list can stay tied to quotes, sites, and notes." },
+          { title: "That company’s database", body: "Tables, access rules, and storage are set up for one company, not as a public sample." },
+          { title: "English and Korean", body: "The screens can be read in both languages." },
+        ],
+      },
+      {
+        title: "Programs that need upkeep",
+        items: [
+          { title: "Clicking through a Windows program", body: "We can write the clicks when a program has no export. When its window changes, those clicks are updated." },
+          { title: "Reading prices from allowed pages", body: "We can store a product, a price, and the time it was read. A site that forbids automatic reading is left out. A changed page is follow-up work." },
+        ],
       },
     ],
   },
@@ -1033,6 +1128,39 @@ const ko: Dictionary = {
         limit: "두 메모가 다르면 둘 다 보여 줍니다. 어느 쪽이 맞는지 자동으로 정하지 않습니다.",
       },
       {
+        id: "receipt",
+        title: "사람이 확인하는 영수증 사진",
+        why: "사진으로 기록을 시작할 수 있습니다. 불분명한 숫자는 표시만 합니다.",
+        before: [
+          "공급사 청구서 사진. 공급처와 합계는 선명합니다.",
+          "세금 줄은 흐립니다.",
+        ],
+        after: [
+          { label: "공급처", value: "노스사이드 전기" },
+          { label: "날짜", value: "3월 12일" },
+          { label: "합계", value: "$860.00" },
+          { label: "세금", value: "사진에서 흐림. 사람이 확인.", missing: true },
+          { label: "상태", value: "초안. 장부에 넣지 않음." },
+        ],
+        limit: "흐린 세금 줄을 사람이 확인하기 전에는 장부에 넣지 않습니다.",
+      },
+      {
+        id: "approval",
+        title: "이름이 남는 승인",
+        why: "경로는 정해져 있습니다. 접수, 검토, 승인. 그 사람이 기록됩니다.",
+        before: [
+          "작업 승인이 대화창에서 끝납니다. 나중에 누가 동의했는지 남지 않습니다.",
+        ],
+        after: [
+          { label: "요청", value: "로비 조명 교체" },
+          { label: "접수", value: "사무실, 월요일" },
+          { label: "검토", value: "샘, 화요일" },
+          { label: "승인", value: "알렉스, 화요일" },
+          { label: "저장", value: "그 회사의 기록 안" },
+        ],
+        limit: "승인은 사람이 한 일의 기록입니다. 시스템이 스스로 승인하지 않습니다.",
+      },
+      {
         id: "quote",
         title: "회사 단가표로 만드는 견적",
         why: "금액은 단가표로 계산합니다. 문장은 초안으로 남습니다.",
@@ -1098,6 +1226,60 @@ const ko: Dictionary = {
           { label: "단가표를 바꾸기 전", value: "사람이 숫자를 수락" },
         ],
         limit: "수집 프로그램은 만들 수 있습니다. 자동 수집을 금하는 사이트는 읽지 않습니다. 페이지가 바뀌면 이어서 고칩니다.",
+      },
+    ],
+  },
+  offer: {
+    title: "만들어 드릴 수 있는 일",
+    lead: "아래는 실제로 설계하고 개발할 수 있는 일입니다. 기록, 쇼핑몰, 프로그램이 각각 분명합니다. 회사 밖으로 나가는 내용은 사람이 확인한 뒤에만 나갑니다.",
+    groups: [
+      {
+        title: "문의와 기록",
+        items: [
+          { title: "여러 경로를 한 기록으로", body: "메일, 짧은 메시지, 전화 메모가 같은 항목이 됩니다. 누구인지, 무엇을 묻는지, 얼마나 급한지." },
+          { title: "원문에 없으면 빈칸", body: "적히지 않은 전화번호나 주소는 비워 둡니다. 지어내지 않습니다." },
+          { title: "답장 초안", body: "답장 초안은 만들 수 있습니다. 사람이 확인한 뒤에만 보냅니다." },
+        ],
+      },
+      {
+        title: "견적, 단가, 서류",
+        items: [
+          { title: "회사 단가표로 만드는 견적", body: "줄 합계와 세금은 그 회사가 가진 단가로 계산합니다. PDF는 보내기 전의 초안입니다." },
+          { title: "스프레드시트 파일", body: "단가와 수락된 견적은 CSV 파일로 넣고 뺍니다. 엑셀과 실시간으로 붙어 있는 연결은 아닙니다." },
+          { title: "영수증·서류 사진", body: "사진에서 공급처, 날짜, 합계, 세금을 뽑아 검토하게 합니다. 불분명한 숫자는 사람이 확인하도록 표시합니다." },
+        ],
+      },
+      {
+        title: "회의와 승인",
+        items: [
+          { title: "여러 메모, 하나의 결정", body: "글 습관이 달라도 결정과 할 일은 한 목록입니다. 두 메모가 다르면 둘 다 남깁니다." },
+          { title: "이름이 있을 때만 담당", body: "할 일의 담당과 기한은 메모에 실제로 적힌 경우에만 채웁니다." },
+          { title: "이름이 남는 승인", body: "요청이 접수, 검토, 승인으로 넘어가고, 승인한 사람이 기록됩니다." },
+        ],
+      },
+      {
+        title: "쇼핑몰",
+        items: [
+          { title: "카페24 상품 페이지", body: "카페24에 있는 상품, 옵션, 가격이 보이는 방식을 맞출 수 있습니다." },
+          { title: "오늘 주문을 보는 직원 화면", body: "결제된 주문과 포장할 상품을 처리하는 사람에게 목록으로 보여줄 수 있습니다." },
+          { title: "결제는 카페24", body: "결제, 호스팅, 주문 기록은 카페24에 둡니다. 이 작업에서 그것을 바꾸지 않습니다." },
+        ],
+      },
+      {
+        title: "한 회사의 전용 시스템",
+        items: [
+          { title: "직원 로그인과 역할", body: "회사 사람은 자기 역할에 맞는 일만 봅니다." },
+          { title: "고객과 현장", body: "고객 목록을 견적, 현장, 메모와 붙여 둘 수 있습니다." },
+          { title: "그 회사의 데이터베이스", body: "테이블, 접근 규칙, 저장은 공개 샘플이 아니라 그 회사용으로 둡니다." },
+          { title: "영어와 한국어", body: "화면을 두 언어로 읽을 수 있게 만들 수 있습니다." },
+        ],
+      },
+      {
+        title: "고침이 따르는 프로그램",
+        items: [
+          { title: "윈도우 화면을 누르기", body: "내보내기가 없는 프로그램의 클릭을 작성할 수 있습니다. 그 창이 바뀌면 클릭을 다시 맞춥니다." },
+          { title: "읽어도 되는 페이지의 가격", body: "상품, 가격, 읽은 시각을 저장할 수 있습니다. 자동 수집을 금하는 사이트는 뺍니다. 페이지가 바뀌면 이어서 고칩니다." },
+        ],
       },
     ],
   },

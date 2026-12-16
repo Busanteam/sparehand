@@ -76,37 +76,27 @@ export default function WhatsIncludedPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl">{s.includedTitle}</h2>
-          <p className="mt-2 text-[var(--muted)]">{s.includedLead}</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {s.included.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
-                style={{ boxShadow: "var(--shadow)" }}
-              >
-                <div className="mb-3 flex items-center gap-2 text-[var(--accent)]">
-                  <CheckCircle2 size={18} />
-                  <h3 className="font-semibold text-[var(--ink)]">{item.title}</h3>
+          <h2 className="font-[family-name:var(--font-display)] text-2xl">{t.offer.title}</h2>
+          <p className="mt-2 max-w-3xl text-[var(--muted)]">{t.offer.lead}</p>
+          <div className="mt-8 space-y-8">
+            {t.offer.groups.map((group) => (
+              <div key={group.title}>
+                <h3 className="font-semibold text-[var(--ink)]">{group.title}</h3>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {group.items.map((item) => (
+                    <article
+                      key={item.title}
+                      className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
+                    >
+                      <div className="mb-3 flex items-center gap-2 text-[var(--accent)]">
+                        <CheckCircle2 size={18} />
+                        <h4 className="font-semibold text-[var(--ink)]">{item.title}</h4>
+                      </div>
+                      <p className="text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
+                    </article>
+                  ))}
                 </div>
-                <p className="text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl">{s.upkeepTitle}</h2>
-          <p className="mt-2 text-[var(--muted)]">{s.upkeepLead}</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {s.upkeep.map((item) => (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
-              >
-                <h3 className="font-semibold text-[var(--ink)]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
-              </article>
+              </div>
             ))}
           </div>
         </section>
