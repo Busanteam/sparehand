@@ -154,5 +154,88 @@ test("row level security hides other companies and unpublished drafts", async (t
   assert.equal(betaPublished.length, 0);
   assert.notEqual(idA, idB);
 
+  const wrongEmail = await asCustomer(hashA, async (tx) => {
+    return tx<{ feature_detail: string }[]>`
+      select feature_detail
+      from engagements
+      where access_token_hash = current_setting('app.token_hash', true)
+        and email = 'nobody@no.test'
+    `;
+  });
+  assert.equal(wrongEmail.length, 0);
+
+  await asStudio(async (tx) => {
+    await tx`
+      update engagements
+      set status = 'declined', updated_at = now()
+      where id = ${idA}
+    `;
+    await tx`
+      update engagements
+      set status = case
+            when status in ('declined', 'closed', 'building') then status
+            else 'verdict_ready'
+          end
+      where id = ${idA}
+    `;
+  });
+  const kept = await asStudio(async (tx) => {
+    return tx<{ status: string }[]>`
+      select status from engagements where id = ${idA}
+    `;
+  });
+  assert.equal(kept[0]?.status, "declined");
+
+  const blockedBuild = await asStudio(async (tx) => {
+    return tx<{ id: number }[]>`
+      update engagements
+      set status = 'building', updated_at = now()
+      where id = ${idA}
+        and status not in ('declined', 'closed')
+        and exists (
+          select 1 from engagement_verdicts v
+          where v.engagement_id = engagements.id
+            and v.verdict in ('feasible', 'feasible_with_limits')
+        )
+      returning id
+    `;
+  });
+  assert.equal(blockedBuild.length, 0);
+
+  await asStudio(async (tx) => {
+    await tx`
+      update engagements set status = 'needs_info', updated_at = now() where id = ${idB}
+    `;
+  });
+  await asCustomer(hashB, async (tx) => {
+    await tx`
+      update engagements
+      set status = 'in_review', updated_at = now()
+      where access_token_hash = current_setting('app.token_hash', true)
+        and status = 'needs_info'
+    `;
+  });
+  const reviewed = await asStudio(async (tx) => {
+    return tx<{ status: string }[]>`select status from engagements where id = ${idB}`;
+  });
+  assert.equal(reviewed[0]?.status, "in_review");
+
+  await asStudio(async (tx) => {
+    await tx`update engagements set status = 'needs_info' where id = ${idB}`;
+  });
+  let ideaChangeBlocked = false;
+  try {
+    await asCustomer(hashB, async (tx) => {
+      await tx`
+        update engagements
+        set feature_detail = 'stolen rewrite', status = 'in_review'
+        where access_token_hash = current_setting('app.token_hash', true)
+      `;
+    });
+  } catch {
+    ideaChangeBlocked = true;
+  }
+  assert.equal(ideaChangeBlocked, true);
+
   await app.end();
 });

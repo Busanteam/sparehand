@@ -82,7 +82,7 @@ GitHub `main` push does not auto-promote unless the Vercel project is Git-linked
 - `/studio` — team review. Requires `SPAREHAND_STUDIO_SECRET`. The demo workspace PIN does not open it.
 - `/login` — office sample only.
 
-The portal database is dedicated to SpareHand. Do not point `SPAREHAND_DATABASE_URL` at another product. Apply [supabase/portal.sql](./supabase/portal.sql), set a password on `sparehand_api`, and use that role's connection string. The database owner is not covered by the portal policies. Notification email contains the company name only, not the idea. The portal stays closed until both server variables are set.
+The portal database is dedicated to SpareHand. Do not point `SPAREHAND_DATABASE_URL` at another product. Apply [supabase/portal.sql](./supabase/portal.sql), set a password on `sparehand_api`, and use that role's connection string. The app refuses any other role, including one that bypasses row level security. Customer queries also require the access-token hash in SQL. Notification email contains the company name only, not the idea. The portal stays closed until both server variables are set.
 
 ## Positioning
 

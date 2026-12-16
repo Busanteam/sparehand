@@ -35,6 +35,13 @@ function logDbError(err: unknown) {
   console.error("[portal]", code);
 }
 
+export async function closeSqlForTests() {
+  if (globalForDb.sparehandSql) {
+    await globalForDb.sparehandSql.end({ timeout: 1 });
+    globalForDb.sparehandSql = undefined;
+  }
+}
+
 export async function withActor<T>(
   actor: "customer" | "studio",
   tokenHash: string,
@@ -46,6 +53,15 @@ export async function withActor<T>(
   const sql = getSql();
   try {
     return await sql.begin(async (tx) => {
+      const roles = await tx<{ rolname: string; rolbypassrls: boolean }[]>`
+        select rolname, rolbypassrls
+        from pg_roles
+        where rolname = current_user
+      `;
+      const role = roles[0];
+      if (!role || role.rolbypassrls || role.rolname !== "sparehand_api") {
+        throw new PortalUnavailable();
+      }
       await tx`select set_config('app.actor', ${actor}, true)`;
       await tx`select set_config('app.token_hash', ${tokenHash}, true)`;
       return fn(tx);

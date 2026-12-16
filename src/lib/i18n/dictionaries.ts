@@ -308,7 +308,7 @@ const enAU: Dictionary = {
     "Send the feature — who uses it, and how you work today",
     "We review — feasible, feasible with limits, or not a fit",
     "You receive the design — modules, screens, data, and phases",
-    "We develop it — after you accept the engagement",
+    "We develop it — once the request is a fit",
   ],
   heroNote:
     "The office workspace remains available as a sample from the footer.",
@@ -661,7 +661,7 @@ const enAU: Dictionary = {
     hirePoints: [
       "A feasibility verdict: feasible, feasible with limits, or not a fit",
       "A design for the problem, users, modules, screens, data, and phases",
-      "Development by SpareHand after you accept the engagement",
+      "Development by SpareHand once the request is a fit",
       "Your idea is not listed and is not shown to another company",
     ],
   },
@@ -765,7 +765,7 @@ const ko: Dictionary = {
     "기능 전달 — 누가 쓰는지, 지금 어떻게 일하는지",
     "검토 — 구현 가능, 조건이 있으면 가능, 또는 맞지 않음",
     "설계안 수령 — 모듈, 화면, 데이터, 구축 단계",
-    "개발 — 의뢰를 수락한 뒤 직접 진행",
+    "개발 — 맞는 의뢰로 정해지면 직접 진행",
   ],
   heroNote: "사무 워크스페이스 샘플은 바닥의 링크에서 열 수 있습니다.",
   nav: {
@@ -1111,7 +1111,7 @@ const ko: Dictionary = {
     hirePoints: [
       "구현 가능, 조건이 있으면 가능, 또는 맞지 않음",
       "해결할 일, 사용자, 모듈, 화면, 데이터, 구축 단계가 담긴 설계안",
-      "의뢰를 수락한 뒤 SpareHand가 직접 개발",
+      "맞는 의뢰로 정해지면 SpareHand가 직접 개발",
       "아이디어는 목록에 올리지 않고 다른 회사에 보여 주지 않음",
     ],
   },

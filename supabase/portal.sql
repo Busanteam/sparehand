@@ -137,6 +137,50 @@ create policy engagements_insert_customer on engagements
     and status = 'submitted'
   );
 
+create policy engagements_update_customer on engagements
+  for update to sparehand_api
+  using (
+    current_setting('app.actor', true) = 'customer'
+    and access_token_hash = current_setting('app.token_hash', true)
+    and status = 'needs_info'
+  )
+  with check (
+    current_setting('app.actor', true) = 'customer'
+    and access_token_hash = current_setting('app.token_hash', true)
+    and status = 'in_review'
+  );
+
+create function sparehand_customer_status_only()
+returns trigger
+language plpgsql
+as $$
+begin
+  if current_setting('app.actor', true) = 'customer' then
+    if new.company_name is distinct from old.company_name
+      or new.contact_name is distinct from old.contact_name
+      or new.email is distinct from old.email
+      or new.feature_detail is distinct from old.feature_detail
+      or new.users_description is distinct from old.users_description
+      or new.current_approach is distinct from old.current_approach
+      or new.constraints is distinct from old.constraints
+      or new.access_token_hash is distinct from old.access_token_hash
+      or old.status is distinct from 'needs_info'
+      or new.status is distinct from 'in_review'
+    then
+      raise exception 'customer_status_only';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function sparehand_customer_status_only() from public;
+
+create trigger engagements_customer_status_only
+  before update on engagements
+  for each row
+  execute function sparehand_customer_status_only();
+
 create policy engagements_all_studio on engagements
   for all to sparehand_api
   using (current_setting('app.actor', true) = 'studio')

@@ -74,8 +74,10 @@ export async function PATCH(
     }
     if (body.action === "save_design") ok = await saveDesignDraft(id, body.design);
     if (body.action === "save_notes") ok = await saveNotes(id, body.notes);
-    if (body.action === "publish_verdict") ok = await publishVerdict(id);
-    if (body.action === "publish_design") ok = await publishDesign(id);
+    if (body.action === "publish_verdict") {
+      ok = await publishVerdict(id, body.verdict, body.summary, body.reasons);
+    }
+    if (body.action === "publish_design") ok = await publishDesign(id, body.design);
     if (body.action === "set_status") ok = await setEngagementStatus(id, body.status);
     if (!ok) return privateJson({ error: "not_ready" }, 409);
     const engagement = await getStudioEngagement(id);

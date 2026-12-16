@@ -78,6 +78,7 @@ export type PortalCopy = {
   studioClosed: string;
   queue: string;
   emptyQueue: string;
+  olderRequests: string;
   open: string;
   backQueue: string;
   ideaTitle: string;
@@ -182,6 +183,7 @@ export const portalEn: PortalCopy = {
   studioClosed: "Studio is closed until a server secret is configured.",
   queue: "Requests",
   emptyQueue: "No requests yet.",
+  olderRequests: "Older requests",
   open: "Open",
   backQueue: "Back to requests",
   ideaTitle: "Idea",
@@ -200,7 +202,8 @@ export const portalEn: PortalCopy = {
   questionPlaceholder: "Question for this company only.",
   confidentialBanner:
     "This idea belongs to this engagement. Do not reuse it for another company.",
-  notReady: "Save a draft before delivering it, and deliver a design before marking development.",
+  notReady:
+    "Deliver the text on screen. Development starts only after a feasible verdict and a design.",
   failed: "Something went wrong. Try again.",
 };
 
@@ -287,6 +290,7 @@ export const portalKo: PortalCopy = {
   studioClosed: "서버 비밀이 설정되기 전에는 스튜디오가 닫혀 있습니다.",
   queue: "의뢰 목록",
   emptyQueue: "아직 의뢰가 없습니다.",
+  olderRequests: "이전 의뢰",
   open: "열기",
   backQueue: "목록으로",
   ideaTitle: "아이디어",
@@ -304,6 +308,7 @@ export const portalKo: PortalCopy = {
   askCustomer: "이 회사에 질문",
   questionPlaceholder: "이 회사에만 보이는 질문.",
   confidentialBanner: "이 아이디어는 이 의뢰 안에만 둡니다. 다른 회사 설계에 재사용하지 마세요.",
-  notReady: "전달 전에 초안을 저장하고, 개발 착수 전에는 설계안을 전달하세요.",
+  notReady:
+    "화면에 있는 내용을 전달하세요. 개발 착수는 구현 가능 판정과 설계안이 있을 때만 됩니다.",
   failed: "처리하지 못했습니다. 다시 시도하세요.",
 };
