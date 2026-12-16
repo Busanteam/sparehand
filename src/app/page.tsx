@@ -182,6 +182,23 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <h3 className="mt-12 font-[family-name:var(--font-display)] text-2xl tracking-tight">
+            {c.upkeepTitle}
+          </h3>
+          <p className="mt-3 max-w-2xl text-[var(--muted)]">{c.upkeepLead}</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {t.examples.upkeep.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={`/examples#${item.id}`}
+                  className="block h-full rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5 hover:border-[var(--accent)]"
+                >
+                  <p className="font-semibold text-[var(--ink)]">{item.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.why}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <ContactForm />
