@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "How we judge a request",
+  title: "What SpareHand will build",
   description:
-    "How SpareHand decides whether a requested feature can be built, and how the idea stays private.",
+    "How SpareHand decides which customer requests can become a real service, and how the idea stays private.",
 };
 
 export default function WhatsIncludedLayout({

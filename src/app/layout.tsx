@@ -22,11 +22,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sparehand.vercel.ap
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SpareHand — We judge, design, and build the feature you need",
+    default: "SpareHand — If it can be built, we build it",
     template: "%s · SpareHand",
   },
   description:
-    "Send the feature your company needs. SpareHand judges if it can be built, designs the service, and develops it. Briefs stay private.",
+    "SpareHand reviews what a customer wants and develops the service when it can actually be built. Requests stay private.",
   applicationName: "SpareHand",
   icons: {
     icon: [
@@ -43,23 +43,23 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: siteUrl,
     siteName: "SpareHand",
-    title: "SpareHand — We judge, design, and build the feature you need",
+    title: "SpareHand — If it can be built, we build it",
     description:
-      "Private feature requests. SpareHand reviews feasibility, designs the service, and develops it.",
+      "SpareHand reviews what a customer wants and develops the service when it can actually be built.",
     images: [
       {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "SpareHand — Office help for SMEs short on staff",
+        alt: "SpareHand — If it can be built, we build it",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SpareHand — We judge, design, and build the feature you need",
+    title: "SpareHand — If it can be built, we build it",
     description:
-      "Private feature requests. SpareHand reviews feasibility, designs the service, and develops it.",
+      "SpareHand reviews what a customer wants and develops the service when it can actually be built.",
     images: ["/og.jpg"],
   },
   alternates: {

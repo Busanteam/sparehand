@@ -20,11 +20,25 @@ const ContactForm = dynamic(
 
 export default function HomePage() {
   const { t, locale, setLocale } = useI18n();
+  const c = t.home;
 
   return (
     <div className="relative min-h-dvh overflow-x-hidden bg-[var(--bg)]">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <span className="font-[family-name:var(--font-display)] text-2xl">{t.brand}</span>
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-6">
+        <Link href="/" className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
+          {t.brand}
+        </Link>
+        <nav className="hidden items-center gap-5 text-sm font-medium text-[var(--muted)] sm:flex">
+          <a href="#work" className="hover:text-[var(--ink)]">
+            {c.navWork}
+          </a>
+          <a href="#range" className="hover:text-[var(--ink)]">
+            {c.navRange}
+          </a>
+          <Link href="/request" className="hover:text-[var(--ink)]">
+            {t.ctaStart}
+          </Link>
+        </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle compact />
           <select
@@ -40,12 +54,12 @@ export default function HomePage() {
       </header>
 
       <main>
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-10 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <section className="mx-auto grid max-w-6xl gap-10 px-6 pb-16 pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
             <p className="mb-4 text-sm font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
               {t.heroEyebrow}
             </p>
-            <h1 className="max-w-xl font-[family-name:var(--font-display)] text-5xl leading-[1.05] tracking-tight sm:text-6xl">
+            <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-5xl leading-[1.05] tracking-tight sm:text-6xl">
               {t.tagline}
             </h1>
             <p className="mt-6 max-w-xl text-lg text-[var(--muted)]">{t.heroBody}</p>
@@ -56,12 +70,12 @@ export default function HomePage() {
               >
                 {t.ctaStart}
               </Link>
-              <Link
-                href="/whats-included"
+              <a
+                href="#range"
                 className="rounded-lg border border-[var(--line)] bg-[var(--surface)]/80 px-5 py-3 text-sm font-semibold text-[var(--ink)]"
               >
                 {t.ctaScope}
-              </Link>
+              </a>
               <a
                 href="#contact"
                 className="rounded-lg border border-[var(--line)] bg-[var(--surface)]/80 px-5 py-3 text-sm font-semibold text-[var(--ink)]"
@@ -70,40 +84,93 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-
-          <div
+          <aside
             className="rounded-[28px] border border-[var(--line)] bg-[var(--surface)]/85 p-6 backdrop-blur"
             style={{ boxShadow: "var(--shadow)" }}
           >
-            <ol className="space-y-4 text-sm text-[var(--muted)]">
-              {t.heroSteps.map((step, index) => (
-                <li key={step} className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-xs font-bold text-[var(--accent)]">
-                    {index + 1}
-                  </span>
-                  <span>
-                    <strong className="text-[var(--ink)]">{step.split(" — ")[0]}</strong>
-                    {step.includes(" — ")
-                      ? ` — ${step.split(" — ").slice(1).join(" — ")}`
-                      : null}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 border-t border-[var(--line)] pt-4 text-sm text-[var(--muted)]">
-              {t.heroNote}
-            </p>
+            <p className="text-sm font-semibold text-[var(--ink)]">{c.privateTitle}</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{t.portal.confidentialityBody}</p>
+          </aside>
+        </section>
+
+        <section id="work" className="mx-auto max-w-6xl px-6 pb-16">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight sm:text-4xl">
+            {c.workTitle}
+          </h2>
+          <p className="mt-3 max-w-2xl text-[var(--muted)]">{c.workLead}</p>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+            {t.heroSteps.map((step, index) => (
+              <li
+                key={step}
+                className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
+                style={{ boxShadow: "var(--shadow)" }}
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent-soft)] text-xs font-bold text-[var(--accent)]">
+                  {index + 1}
+                </span>
+                <p className="mt-4 text-[var(--ink)]">
+                  <strong>{step.split(" — ")[0]}</strong>
+                  {step.includes(" — ") ? (
+                    <span className="mt-1 block text-sm font-normal text-[var(--muted)]">
+                      {step.split(" — ").slice(1).join(" — ")}
+                    </span>
+                  ) : null}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="range" className="mx-auto max-w-6xl px-6 pb-16">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight sm:text-4xl">
+            {c.rangeTitle}
+          </h2>
+          <p className="mt-3 max-w-2xl text-[var(--muted)]">{c.rangeLead}</p>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold tracking-wide text-[var(--accent)] uppercase">
+                {c.yesTitle}
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {t.scope.included.map((item) => (
+                  <li key={item.title} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                    <p className="font-semibold text-[var(--ink)]">{item.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold tracking-wide text-[var(--warn)] uppercase">
+                {c.noTitle}
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {t.scope.notIncluded.map((item) => (
+                  <li key={item.title} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
+                    <p className="font-semibold text-[var(--ink)]">{item.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
+          <p className="mt-6 text-sm text-[var(--muted)]">
+            <Link href="/whats-included" className="font-semibold text-[var(--accent)] hover:underline">
+              {t.scope.title}
+            </Link>
+          </p>
+        </section>
 
         <ContactForm />
-        <footer className="mx-auto flex max-w-6xl flex-wrap gap-4 border-t border-[var(--line)] px-6 py-8 text-sm text-[var(--muted)]">
+        <footer className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 border-t border-[var(--line)] px-6 py-8 text-sm text-[var(--muted)]">
+          <span className="font-[family-name:var(--font-display)] text-base text-[var(--ink)]">{t.brand}</span>
           <Link href="/privacy" className="text-[var(--accent)] hover:underline">
             {locale.startsWith("ko") ? "개인정보 안내" : "Privacy notice"}
           </Link>
           <Link href="/login" className="text-[var(--accent)] hover:underline">
             {t.portal.sampleLink}
           </Link>
+          <span className="basis-full text-xs">{t.heroNote}</span>
         </footer>
       </main>
     </div>
