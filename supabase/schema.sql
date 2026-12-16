@@ -1,4 +1,5 @@
--- Optional Supabase schema for SpareHand (cloud sync / hired builds).
+-- Optional Supabase schema for the office sample (cloud sync / hired builds).
+-- The request portal uses supabase/portal.sql on its own database.
 -- Local MVP uses browser storage; run this when you connect Supabase.
 
 create extension if not exists "pgcrypto";

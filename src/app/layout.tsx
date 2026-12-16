@@ -22,11 +22,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sparehand.vercel.ap
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "SpareHand — Office help for SMEs short on staff",
+    default: "SpareHand — We judge, design, and build the feature you need",
     template: "%s · SpareHand",
   },
   description:
-    "Inbox triage, meeting notes, receipt capture and tax-aware quote drafts for small businesses stretching limited headcount.",
+    "Send the feature your company needs. SpareHand judges if it can be built, designs the service, and develops it. Briefs stay private.",
   applicationName: "SpareHand",
   icons: {
     icon: [
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: siteUrl,
     siteName: "SpareHand",
-    title: "SpareHand — Office help for SMEs short on staff",
+    title: "SpareHand — We judge, design, and build the feature you need",
     description:
-      "AI drafts for enquiries, meetings, receipts and quotes. Built as a working sample of an internal office system.",
+      "Private feature requests. SpareHand reviews feasibility, designs the service, and develops it.",
     images: [
       {
         url: "/og.jpg",
@@ -57,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SpareHand — Office help for SMEs short on staff",
+    title: "SpareHand — We judge, design, and build the feature you need",
     description:
-      "AI drafts for enquiries, meetings, receipts and quotes. Review before you send.",
+      "Private feature requests. SpareHand reviews feasibility, designs the service, and develops it.",
     images: ["/og.jpg"],
   },
   alternates: {
