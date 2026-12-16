@@ -422,6 +422,22 @@ const enAU: Dictionary = {
         ],
         limit: "We do not look up a supplier’s live price. If the rate is not on your list, the line stays blank.",
       },
+      {
+        id: "shop",
+        title: "A shop on Cafe24",
+        why: "The storefront is ours to design. Payment, hosting, and order records stay on Cafe24.",
+        before: [
+          "Today: a Cafe24 shop with the default skin. Products, checkout, and shipping already run there.",
+          "Wanted: a clearer product page, a staff view of today’s orders, and a simple restock note.",
+        ],
+        after: [
+          { label: "Product page", value: "Photos, options, and price from Cafe24" },
+          { label: "Checkout", value: "Cafe24’s existing payment. We do not replace it." },
+          { label: "Staff view", value: "Today’s paid orders and items to pack" },
+          { label: "Restock", value: "A note when stock is low. A person confirms before ordering." },
+        ],
+        limit: "A new mall with its own payment company, tax receipts, and delivery tracking is a different project. We do not treat that as a small, low-risk build.",
+      },
     ],
   },
   nav: {
@@ -734,6 +750,10 @@ const enAU: Dictionary = {
         body: "Workflows your team repeats: requests, reviews, records, and approvals in the browser.",
       },
       {
+        title: "A Cafe24 shopfront",
+        body: "Product pages and a staff order view on a Cafe24 shop. Checkout, hosting, and order records stay on Cafe24.",
+      },
+      {
         title: "A private database",
         body: "Tables, access rules, and storage designed for your company rather than a shared public demo.",
       },
@@ -762,6 +782,10 @@ const enAU: Dictionary = {
       {
         title: "Showing one company’s idea to another",
         body: "Requests are not a public gallery and are not reused as examples for competitors.",
+      },
+      {
+        title: "A mall with its own payment system",
+        body: "Replacing Cafe24’s checkout, tax invoices, and delivery tracking is a larger build, and the verdict will say so.",
       },
     ],
     promiseTitle: "Our simple rule",
@@ -958,6 +982,22 @@ const ko: Dictionary = {
           { label: "상태", value: "검토용 초안. 보내지 않음." },
         ],
         limit: "공급사 실시간 가격은 찾지 않습니다. 단가표에 없는 항목은 빈칸으로 둡니다.",
+      },
+      {
+        id: "shop",
+        title: "카페24 위의 쇼핑몰",
+        why: "화면은 우리가 맞춥니다. 결제, 호스팅, 주문 기록은 카페24에 둡니다.",
+        before: [
+          "지금: 기본 스킨인 카페24 쇼핑몰. 상품, 결제, 배송은 이미 거기서 돌아갑니다.",
+          "원함: 상품 페이지를 더 분명하게, 오늘 주문 목록을 직원이 보게, 재고가 줄면 메모.",
+        ],
+        after: [
+          { label: "상품 페이지", value: "사진, 옵션, 가격은 카페24에 있는 것을 씀" },
+          { label: "결제", value: "카페24에 연결된 기존 결제. 바꾸지 않음." },
+          { label: "직원 화면", value: "오늘 결제된 주문과 포장할 상품" },
+          { label: "재고", value: "줄어들면 메모. 발주는 사람이 확인한 뒤." },
+        ],
+        limit: "결제사, 세금계산서, 배송 조회까지 새로 만드는 쇼핑몰은 다른 일입니다. 그것을 작고 안정적인 구축으로 보지 않습니다.",
       },
     ],
   },
@@ -1265,6 +1305,10 @@ const ko: Dictionary = {
         body: "팀이 반복하는 요청, 검토, 기록, 승인 흐름을 브라우저에서 만듭니다.",
       },
       {
+        title: "카페24 쇼핑몰 화면",
+        body: "카페24 상점의 상품 페이지와 직원용 주문 화면. 결제, 호스팅, 주문 기록은 카페24에 둡니다.",
+      },
+      {
         title: "회사 전용 데이터베이스",
         body: "공개 데모가 아니라, 귀사용 테이블과 접근 규칙을 설계합니다.",
       },
@@ -1293,6 +1337,10 @@ const ko: Dictionary = {
       {
         title: "한 회사의 아이디어를 다른 회사에 보여 주기",
         body: "의뢰는 공개 목록이 아니며, 경쟁사 사례로 재사용하지 않습니다.",
+      },
+      {
+        title: "결제까지 새로 만드는 쇼핑몰",
+        body: "카페24의 결제, 세금계산서, 배송 조회를 대체하는 일은 더 큰 구축이며, 판정에서 그렇게 말합니다.",
       },
     ],
     promiseTitle: "우리의 간단한 원칙",
