@@ -48,6 +48,10 @@ const emptyDesign = (): ServiceDesign => ({
   assumptions: "",
 });
 
+function designHasContent(design: ServiceDesignInput) {
+  return Object.values(design).some((value) => value.trim().length > 0);
+}
+
 function asDesign(value: unknown): ServiceDesign {
   const source = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const base = emptyDesign();
@@ -104,7 +108,8 @@ async function loadCustomer(
         select id, company_name, contact_name, email, feature_detail, users_description,
           current_approach, constraints, status, created_at
         from engagements
-        where email = ${email}
+        where access_token_hash = current_setting('app.token_hash', true)
+          and email = ${email}
         limit 1
       `
     : await tx<
@@ -124,6 +129,7 @@ async function loadCustomer(
         select id, company_name, contact_name, email, feature_detail, users_description,
           current_approach, constraints, status, created_at
         from engagements
+        where access_token_hash = current_setting('app.token_hash', true)
         limit 1
       `;
   const row = rows[0];
@@ -202,24 +208,52 @@ export async function addCustomerMessage(tokenHash: string, body: string) {
       insert into engagement_messages (engagement_id, author, body)
       select id, 'customer', ${body}
       from engagements
+      where access_token_hash = current_setting('app.token_hash', true)
       returning id
     `;
     const id = rows[0]?.id;
-    return id == null ? null : asId(id);
+    if (id == null) return null;
+    await tx`
+      update engagements
+      set status = 'in_review', updated_at = now()
+      where access_token_hash = current_setting('app.token_hash', true)
+        and status = 'needs_info'
+    `;
+    return asId(id);
   });
 }
 
-export async function listStudioEngagements(): Promise<StudioListItem[]> {
+const STUDIO_PAGE_SIZE = 50;
+
+export type StudioQueue = {
+  engagements: StudioListItem[];
+  nextCursor: string | null;
+};
+
+export async function listStudioEngagements(cursor?: string | null): Promise<StudioQueue> {
+  const parsed = parseCursor(cursor);
   return withActor("studio", "", async (tx) => {
-    const rows = await tx<
-      { id: number; company_name: string; status: PortalStatus; created_at: Date }[]
-    >`
-      select id, company_name, status, created_at
-      from engagements
-      order by created_at desc
-      limit 100
-    `;
-    return rows.map((row) =>
+    const rows = parsed
+      ? await tx<
+          { id: number; company_name: string; status: PortalStatus; created_at: Date }[]
+        >`
+          select id, company_name, status, created_at
+          from engagements
+          where (created_at, id) < (${parsed.createdAt}::timestamptz, ${parsed.id})
+          order by created_at desc, id desc
+          limit ${STUDIO_PAGE_SIZE + 1}
+        `
+      : await tx<
+          { id: number; company_name: string; status: PortalStatus; created_at: Date }[]
+        >`
+          select id, company_name, status, created_at
+          from engagements
+          order by created_at desc, id desc
+          limit ${STUDIO_PAGE_SIZE + 1}
+        `;
+    const page = rows.slice(0, STUDIO_PAGE_SIZE);
+    const extra = rows[STUDIO_PAGE_SIZE];
+    const engagements = page.map((row) =>
       toStudioListItem({
         id: asId(row.id),
         companyName: row.company_name,
@@ -227,7 +261,22 @@ export async function listStudioEngagements(): Promise<StudioListItem[]> {
         createdAt: iso(row.created_at),
       }),
     );
+    const last = engagements[engagements.length - 1];
+    return {
+      engagements,
+      nextCursor: extra && last ? `${last.createdAt}|${last.id}` : null,
+    };
   });
+}
+
+function parseCursor(cursor?: string | null): { createdAt: string; id: number } | null {
+  if (!cursor) return null;
+  const splitAt = cursor.lastIndexOf("|");
+  if (splitAt <= 0) return null;
+  const createdAt = cursor.slice(0, splitAt);
+  const rawId = cursor.slice(splitAt + 1);
+  if (!/^\d+$/.test(rawId) || Number.isNaN(Date.parse(createdAt))) return null;
+  return { createdAt, id: Number(rawId) };
 }
 
 export async function getStudioEngagement(id: number): Promise<StudioDetail | null> {
@@ -403,8 +452,27 @@ export async function saveNotes(id: number, notes: string) {
   });
 }
 
-export async function publishVerdict(id: number) {
+export async function publishVerdict(
+  id: number,
+  verdict: VerdictValue,
+  summary: string,
+  reasons: string,
+) {
+  if (!summary.trim()) return false;
   return withActor("studio", "", async (tx) => {
+    const drafts = await tx<{ engagement_id: number }[]>`
+      insert into engagement_verdict_drafts (engagement_id, verdict, summary, reasons)
+      select id, ${verdict}, ${summary}, ${reasons}
+      from engagements
+      where id = ${id}
+      on conflict (engagement_id) do update
+      set verdict = excluded.verdict,
+          summary = excluded.summary,
+          reasons = excluded.reasons,
+          updated_at = now()
+      returning engagement_id
+    `;
+    if (!drafts[0]) return false;
     const rows = await tx<{ verdict: VerdictValue }[]>`
       insert into engagement_verdicts (engagement_id, verdict, summary, reasons, published_at)
       select engagement_id, verdict, summary, reasons, now()
@@ -422,6 +490,7 @@ export async function publishVerdict(id: number) {
     await tx`
       update engagements
       set status = case
+            when status in ('declined', 'closed', 'building') then status
             when ${published.verdict} = 'needs_info' then 'needs_info'
             when exists (
               select 1 from engagement_designs d where d.engagement_id = engagements.id
@@ -439,8 +508,19 @@ export async function publishVerdict(id: number) {
   });
 }
 
-export async function publishDesign(id: number) {
+export async function publishDesign(id: number, design: ServiceDesignInput) {
+  if (!designHasContent(design)) return false;
   return withActor("studio", "", async (tx) => {
+    const drafts = await tx<{ engagement_id: number }[]>`
+      insert into engagement_design_drafts (engagement_id, design)
+      select id, ${tx.json(design)}
+      from engagements
+      where id = ${id}
+      on conflict (engagement_id) do update
+      set design = excluded.design, updated_at = now()
+      returning engagement_id
+    `;
+    if (!drafts[0]) return false;
     const rows = await tx<{ engagement_id: number }[]>`
       insert into engagement_designs (engagement_id, design, published_at)
       select engagement_id, design, now()
@@ -479,8 +559,25 @@ export async function setEngagementStatus(
             update engagements
             set status = 'building', updated_at = now()
             where id = ${id}
+              and status not in ('declined', 'closed')
               and exists (
-                select 1 from engagement_designs d where d.engagement_id = engagements.id
+                select 1 from engagement_verdicts v
+                where v.engagement_id = engagements.id
+                  and v.verdict in ('feasible', 'feasible_with_limits')
+              )
+              and exists (
+                select 1 from engagement_designs d
+                where d.engagement_id = engagements.id
+                  and (
+                    coalesce(d.design->>'problem', '') <> ''
+                    or coalesce(d.design->>'users', '') <> ''
+                    or coalesce(d.design->>'modules', '') <> ''
+                    or coalesce(d.design->>'screens', '') <> ''
+                    or coalesce(d.design->>'data', '') <> ''
+                    or coalesce(d.design->>'outOfScope', '') <> ''
+                    or coalesce(d.design->>'phases', '') <> ''
+                    or coalesce(d.design->>'assumptions', '') <> ''
+                  )
               )
             returning id
           `

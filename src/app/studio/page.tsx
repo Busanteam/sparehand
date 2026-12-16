@@ -27,6 +27,7 @@ export default function StudioPage() {
   const [closed, setClosed] = useState(false);
   const [ready, setReady] = useState(false);
   const [queue, setQueue] = useState<StudioListItem[]>([]);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [detail, setDetail] = useState<StudioDetail | null>(null);
   const [verdict, setVerdict] = useState<StudioDetail["verdictDraft"]>(null);
   const [summary, setSummary] = useState("");
@@ -64,9 +65,37 @@ export default function StudioPage() {
       setAuthed(false);
       return;
     }
-    const data = (await res.json()) as { engagements: StudioListItem[] };
+    const data = (await res.json()) as {
+      engagements: StudioListItem[];
+      nextCursor: string | null;
+    };
     setAuthed(true);
     setQueue(data.engagements);
+    setNextCursor(data.nextCursor);
+  }
+
+  async function loadOlder() {
+    if (!nextCursor) return;
+    setBusy(true);
+    try {
+      const res = await fetch(
+        `/api/studio/engagements?cursor=${encodeURIComponent(nextCursor)}`,
+      );
+      if (!res.ok) {
+        setError(p.failed);
+        return;
+      }
+      const data = (await res.json()) as {
+        engagements: StudioListItem[];
+        nextCursor: string | null;
+      };
+      setQueue((current) => [...current, ...data.engagements]);
+      setNextCursor(data.nextCursor);
+    } catch {
+      setError(p.failed);
+    } finally {
+      setBusy(false);
+    }
   }
 
   useEffect(() => {
@@ -225,6 +254,16 @@ export default function StudioPage() {
                 </li>
               ))}
             </ul>
+            {nextCursor ? (
+              <button
+                type="button"
+                disabled={busy}
+                className="mt-4 text-sm font-semibold text-[var(--accent)]"
+                onClick={() => void loadOlder()}
+              >
+                {p.olderRequests}
+              </button>
+            ) : null}
             {error ? <p className="mt-3 text-sm text-[var(--warn)]">{error}</p> : null}
           </section>
         ) : null}
@@ -310,7 +349,14 @@ export default function StudioPage() {
                   type="button"
                   disabled={busy}
                   className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)]"
-                  onClick={() => void patch({ action: "publish_verdict" })}
+                  onClick={() =>
+                    void patch({
+                      action: "publish_verdict",
+                      verdict: verdict?.verdict ?? "feasible",
+                      summary,
+                      reasons,
+                    })
+                  }
                 >
                   {p.publishVerdict}
                 </button>
@@ -344,7 +390,7 @@ export default function StudioPage() {
                   type="button"
                   disabled={busy}
                   className="rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)]"
-                  onClick={() => void patch({ action: "publish_design" })}
+                  onClick={() => void patch({ action: "publish_design", design })}
                 >
                   {p.publishDesign}
                 </button>

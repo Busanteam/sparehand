@@ -58,8 +58,16 @@ export const studioPatchSchema = z.discriminatedUnion("action", [
     action: z.literal("save_notes"),
     notes: z.string().trim().max(8000),
   }),
-  z.object({ action: z.literal("publish_verdict") }),
-  z.object({ action: z.literal("publish_design") }),
+  z.object({
+    action: z.literal("publish_verdict"),
+    verdict: verdictValueSchema,
+    summary: z.string().trim().min(1).max(4000),
+    reasons: z.string().trim().max(4000),
+  }),
+  z.object({
+    action: z.literal("publish_design"),
+    design: designSchema,
+  }),
   z.object({
     action: z.literal("set_status"),
     status: z.enum(["building", "declined", "closed"]),
