@@ -17,6 +17,17 @@ export type Dictionary = {
   ctaScope: string;
   heroSteps: string[];
   heroNote: string;
+  home: {
+    navWork: string;
+    navRange: string;
+    workTitle: string;
+    workLead: string;
+    rangeTitle: string;
+    rangeLead: string;
+    yesTitle: string;
+    noTitle: string;
+    privateTitle: string;
+  };
   nav: {
     dashboard: string;
     clients: string;
@@ -298,20 +309,32 @@ export type Dictionary = {
 
 const enAU: Dictionary = {
   brand: "SpareHand",
-  heroEyebrow: "Feature requests, judged and built",
-  tagline: "Tell us the feature your company needs.",
+  heroEyebrow: "SpareHand",
+  tagline: "Tell us what you need. If it can be built, we build it.",
   heroBody:
-    "SpareHand judges whether it can actually be built, designs the service, and develops it. Your brief stays with your company and SpareHand.",
-  ctaStart: "Send a feature request",
-  ctaScope: "How we judge a request",
+    "SpareHand reviews what a customer wants, decides whether that service can actually be made, and then designs and develops it. The idea stays with your company.",
+  ctaStart: "Describe what you need",
+  ctaScope: "What we will build",
   heroSteps: [
-    "Send the feature — who uses it, and how you work today",
-    "We review — feasible, feasible with limits, or not a fit",
-    "You receive the design — modules, screens, data, and phases",
-    "We develop it — once the request is a fit",
+    "Listen — the service your company wants",
+    "Judge — feasible, feasible with limits, or not a fit",
+    "Design — the service, its screens, and its data",
+    "Build — we develop it when the request is a fit",
   ],
-  heroNote:
-    "The office workspace remains available as a sample from the footer.",
+  heroNote: "Every brief is private to the company that sent it.",
+  home: {
+    navWork: "How we work",
+    navRange: "What we build",
+    workTitle: "From a request to a working service",
+    workLead:
+      "We do not sell a fixed product menu. You describe the service. We say whether it can be built, then we design it and develop it.",
+    rangeTitle: "Implementable work, stated plainly",
+    rangeLead:
+      "If a request can become a real service, we take it. If it cannot, the verdict says so.",
+    yesTitle: "We design and build",
+    noTitle: "We will say it is not a fit",
+    privateTitle: "Your request is not a public brief",
+  },
   nav: {
     dashboard: "Dashboard",
     clients: "Clients",
@@ -605,10 +628,10 @@ const enAU: Dictionary = {
     },
   },
   scope: {
-    title: "How we judge a request",
-    eyebrow: "Feasibility, then design, then build",
+    title: "What SpareHand will build",
+    eyebrow: "Review, then design, then develop",
     subtitle:
-      "Send the feature your company needs. We say whether it can be built, design the service, and develop it. The idea stays private to your company.",
+      "Describe the service your company wants. We decide whether it can be built. When it can, we design it and develop it. The idea stays with your company.",
     backHome: "Back to home",
     openApp: "Try the sample",
     includedTitle: "What we can design and build",
@@ -667,7 +690,7 @@ const enAU: Dictionary = {
   },
   contact: {
     title: "Get in touch",
-    desc: "Saw SpareHand and want a private internal system, a quote, or to discuss hiring? Pick a topic, then add a short brief — I’ll reply by email.",
+    desc: "Send a short note and we will reply by email. For a confidential description of the service you want, use the request form so the idea stays in your private portal.",
     directMail: "Or email directly:",
     name: "Name or company",
     namePlaceholder: "Your name or company",
@@ -685,11 +708,11 @@ const enAU: Dictionary = {
     success: "Thanks — your message was sent. I’ll get back to you soon.",
     error: "Couldn’t send the form. Please email",
     topics: {
-      starter: "Starter — small internal tool + DB",
-      standard: "Standard — multi-user roles & quote/jobs",
-      complex: "Complex — multi-site, integrations, reporting",
-      hire: "Hiring / employment enquiry",
-      collab: "Collaboration or consulting",
+      starter: "A service we might build",
+      standard: "A question about feasibility",
+      complex: "Extend something we already built",
+      hire: "Work with SpareHand",
+      collab: "Partnership",
       other: "Other",
     },
   },
@@ -755,19 +778,31 @@ const enAU: Dictionary = {
 
 const ko: Dictionary = {
   brand: "SpareHand",
-  heroEyebrow: "기능 의뢰를 판단하고 구축합니다",
-  tagline: "회사에 필요한 기능을 알려 주세요.",
+  heroEyebrow: "SpareHand",
+  tagline: "필요한 것을 알려 주세요. 만들 수 있으면, 우리가 만듭니다.",
   heroBody:
-    "SpareHand가 실제로 구현할 수 있는지 판단하고, 서비스를 설계한 뒤 직접 개발합니다. 의뢰 내용은 귀사와 SpareHand만 봅니다.",
-  ctaStart: "기능 의뢰하기",
-  ctaScope: "판단 기준",
+    "SpareHand는 고객이 원하는 서비스를 검토하고, 실제로 구현 가능한지 판단한 뒤 설계하고 개발하는 회사입니다. 아이디어는 그 회사에만 남습니다.",
+  ctaStart: "필요한 것을 적기",
+  ctaScope: "우리가 만드는 것",
   heroSteps: [
-    "기능 전달 — 누가 쓰는지, 지금 어떻게 일하는지",
-    "검토 — 구현 가능, 조건이 있으면 가능, 또는 맞지 않음",
-    "설계안 수령 — 모듈, 화면, 데이터, 구축 단계",
-    "개발 — 맞는 의뢰로 정해지면 직접 진행",
+    "듣기 — 회사가 원하는 서비스",
+    "판단 — 구현 가능, 조건이 있으면 가능, 또는 맞지 않음",
+    "설계 — 서비스, 화면, 데이터",
+    "개발 — 맞는 의뢰는 우리가 직접 만듭니다",
   ],
-  heroNote: "사무 워크스페이스 샘플은 바닥의 링크에서 열 수 있습니다.",
+  heroNote: "의뢰는 보낸 회사에만 공개됩니다.",
+  home: {
+    navWork: "일하는 방식",
+    navRange: "만드는 범위",
+    workTitle: "요청에서 동작하는 서비스까지",
+    workLead:
+      "정해 둔 상품 목록을 팔지 않습니다. 원하는 서비스를 적어 주시면, 만들 수 있는지 말한 뒤 설계하고 개발합니다.",
+    rangeTitle: "구현 가능한 일을 분명하게",
+    rangeLead: "서비스로 만들 수 있는 의뢰는 맡습니다. 만들 수 없으면 판정에서 그렇게 말합니다.",
+    yesTitle: "설계하고 개발합니다",
+    noTitle: "맞지 않으면 그렇게 말합니다",
+    privateTitle: "의뢰는 공개 제안서가 아닙니다",
+  },
   nav: {
     dashboard: "대시보드",
     clients: "고객",
@@ -1056,10 +1091,10 @@ const ko: Dictionary = {
     },
   },
   scope: {
-    title: "의뢰를 판단하는 기준",
-    eyebrow: "가능 여부, 설계, 그다음 개발",
+    title: "SpareHand가 만드는 것",
+    eyebrow: "검토, 설계, 그다음 개발",
     subtitle:
-      "회사에 필요한 기능을 보내 주세요. 구현할 수 있는지 판단하고, 서비스를 설계한 뒤 개발합니다. 아이디어는 귀사만 볼 수 있습니다.",
+      "회사가 원하는 서비스를 적어 주세요. 만들 수 있는지 판단합니다. 만들 수 있으면 설계하고 개발합니다. 아이디어는 그 회사에만 남습니다.",
     backHome: "홈으로",
     openApp: "샘플 써보기",
     includedTitle: "설계하고 개발할 수 있는 것",
@@ -1117,7 +1152,7 @@ const ko: Dictionary = {
   },
   contact: {
     title: "문의하기",
-    desc: "SpareHand를 보시고 사내 시스템 구축, 견적, 채용 문의가 있으시면 주제를 고른 뒤 간단한 의뢰 내용을 적어 주세요. 이메일로 답변드립니다.",
+    desc: "짧은 메모를 보내 주시면 이메일로 답합니다. 원하는 서비스를 기밀로 적으려면 의뢰 폼을 사용해 주세요. 아이디어는 비공개 포털에 남습니다.",
     directMail: "또는 직접 메일:",
     name: "이름 또는 회사명",
     namePlaceholder: "이름 / 회사명",
@@ -1135,11 +1170,11 @@ const ko: Dictionary = {
     success: "전송되었습니다. 확인 후 이메일로 연락드리겠습니다.",
     error: "전송에 실패했습니다. 아래 메일로 직접 보내 주세요:",
     topics: {
-      starter: "스타터 — 소형 사내 툴 + DB",
-      standard: "스탠다드 — 다중 사용자·역할·견적/작업",
-      complex: "복잡 — 다지점·연동·리포트",
-      hire: "채용 / 고용 문의",
-      collab: "협업 · 컨설팅",
+      starter: "만들어 주었으면 하는 서비스",
+      standard: "구현 가능한지 묻는 질문",
+      complex: "이미 만든 시스템을 확장",
+      hire: "SpareHand와 일하기",
+      collab: "파트너십",
       other: "기타",
     },
   },
