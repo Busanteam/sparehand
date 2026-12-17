@@ -1,0 +1,40 @@
+<!--@layout(/layout/layout.html)-->
+<div class="ritual-wrap ritual-page">
+  <h1>장바구니</h1>
+  <div module="Order_BasketPackage">
+    <table class="ritual-table" module="Order_BasketList">
+      <thead>
+        <tr>
+          <th>상품</th>
+          <th>수량</th>
+          <th>가격</th>
+          <th>선택</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="{$link_product_detail}">
+              <img src="{$product_image}" alt="" width="64" height="80" style="display:inline-block;vertical-align:middle;margin-right:10px;object-fit:cover">
+              {$product_name}
+            </a>
+            <div style="font-size:12px;color:var(--muted)">{$option_str}</div>
+          </td>
+          <td>{$quantity}</td>
+          <td>{$product_price}</td>
+          <td>{$chk_select}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;align-items:center">
+      <div module="Order_Total">
+        <strong>결제예정: {$total_order_price}</strong>
+      </div>
+      <div style="display:flex;gap:10px">
+        <a href="/" class="ritual-btn ritual-btn--ghost" style="border-color:var(--accent);color:var(--accent)">쇼핑 계속</a>
+        <a href="/order/orderform.html" class="ritual-btn">주문하기</a>
+      </div>
+    </div>
+  </div>
+</div>

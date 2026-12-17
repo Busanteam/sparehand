@@ -1,0 +1,17 @@
+<!--@layout(/layout/layout.html)-->
+<div class="ritual-wrap ritual-page" style="max-width:420px">
+  <h1>로그인</h1>
+  <div module="member_login">
+    <fieldset style="border:0;padding:0;margin:0;display:grid;gap:12px">
+      <legend style="position:absolute;left:-9999px">회원 로그인</legend>
+      <label>아이디<br><input type="text" id="{$member_id}" name="member_id"></label>
+      <label>비밀번호<br><input type="password" id="{$member_passwd}" name="member_passwd"></label>
+      <button type="button" class="ritual-btn ritual-btn--block" onclick="{$login_action}">로그인</button>
+      <p style="font-size:13px;color:var(--muted)">
+        <a href="/member/join.html">회원가입</a> ·
+        <a href="/member/find_id.html">아이디 찾기</a> ·
+        <a href="/member/find_passwd_info.html">비밀번호 찾기</a>
+      </p>
+    </fieldset>
+  </div>
+</div>

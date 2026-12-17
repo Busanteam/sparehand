@@ -1,0 +1,183 @@
+<!--@layout(/layout/layout.html)-->
+
+<section class="ritual-hero">
+  <div class="ritual-hero__media" aria-hidden="true"></div>
+  <div class="ritual-hero__veil" aria-hidden="true"></div>
+  <div class="ritual-wrap ritual-hero__copy">
+    <p class="ritual-hero__brand">RITUAL</p>
+    <p class="ritual-hero__lead">바르기 전에, 오늘의 순서를 고르세요.</p>
+    <a class="ritual-btn ritual-btn--ghost ritual-hero__cta" href="#ritual-steps">루틴 살펴보기</a>
+  </div>
+</section>
+
+<section class="ritual-section">
+  <div class="ritual-wrap">
+    <div class="ritual-section__head">
+      <div>
+        <p class="ritual-eyebrow">Concern</p>
+        <h2 class="ritual-title">피부 고민부터</h2>
+        <p class="ritual-desc">수분 · 진정 · 각질 · 탄력 · 모공</p>
+      </div>
+    </div>
+    <div class="ritual-chips" id="ritual-concerns"></div>
+  </div>
+</section>
+
+<section class="ritual-section" id="ritual-steps" style="padding-top:0">
+  <div class="ritual-wrap">
+    <div class="ritual-section__head">
+      <div>
+        <p class="ritual-eyebrow">Routine</p>
+        <h2 class="ritual-title">오늘의 루틴</h2>
+        <p class="ritual-desc">씻기 → 정돈 → 보습, 세 단계만 기억하세요.</p>
+      </div>
+    </div>
+    <div class="ritual-steps" id="ritual-steps-grid"></div>
+  </div>
+</section>
+
+<section class="ritual-section" style="background:#efeae2">
+  <div class="ritual-wrap" data-ritual-tabs>
+    <div class="ritual-section__head">
+      <div>
+        <p class="ritual-eyebrow">Products</p>
+        <h2 class="ritual-title">베스트 · 신상품</h2>
+      </div>
+      <div class="ritual-tabs">
+        <button type="button" class="ritual-tab is-active" data-tab="panel-best">베스트</button>
+        <button type="button" class="ritual-tab" data-tab="panel-new">신상품</button>
+      </div>
+    </div>
+
+    <div class="ritual-panel" id="panel-best">
+      <div class="ritual-grid" module="product_listmain_1">
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <span class="ritual-badge" style="{$discount_status}">{$discount_rate}%</span>
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+              <img class="ritual-card__alt" src="{$image_medium}" alt="">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price">
+              <span class="strike" style="{$product_price_display}">{$product_price}</span>
+              <span class="sale">{$product_sale_price}</span>
+            </div>
+          </a>
+        </div>
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+          </a>
+        </div>
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+          </a>
+        </div>
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ritual-panel" id="panel-new" hidden>
+      <div class="ritual-grid" module="product_listmain_2">
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+          </a>
+        </div>
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+          </a>
+        </div>
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+          </a>
+        </div>
+        <div class="ritual-card">
+          <a href="{$link_product_detail}">
+            <div class="ritual-card__media">
+              <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+            </div>
+            <p class="ritual-card__name">{$product_name}</p>
+            <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ritual-section">
+  <div class="ritual-wrap ritual-story">
+    <div class="ritual-story__media">
+      <img id="ritual-story-image" src="/SkinImg/story.svg" alt="">
+    </div>
+    <div>
+      <p class="ritual-eyebrow">Story</p>
+      <h2 class="ritual-title" id="ritual-story-title">제형부터 보여주는 상세</h2>
+      <p class="ritual-desc" id="ritual-story-body">용기 사진 다음에, 펴 바른 결을 둡니다.</p>
+      <p style="margin-top:24px">
+        <a id="ritual-story-link" class="ritual-btn" href="/shopinfo/company.html">브랜드 이야기</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="ritual-section" style="padding-top:0">
+  <div class="ritual-wrap">
+    <div class="ritual-section__head">
+      <div>
+        <p class="ritual-eyebrow">Reviews</p>
+        <h2 class="ritual-title">사진 후기</h2>
+      </div>
+    </div>
+    <div class="ritual-reviews" module="board_listpackage_4">
+      <article class="ritual-review">
+        <div class="ritual-review__stars">★★★★★</div>
+        <p>{$subject} {$content}</p>
+        <div class="ritual-review__meta">{$writer} · {$write_date}</div>
+      </article>
+      <article class="ritual-review">
+        <div class="ritual-review__stars">★★★★★</div>
+        <p>{$subject}</p>
+        <div class="ritual-review__meta">{$writer}</div>
+      </article>
+      <article class="ritual-review">
+        <div class="ritual-review__stars">★★★★☆</div>
+        <p>{$subject}</p>
+        <div class="ritual-review__meta">{$writer}</div>
+      </article>
+    </div>
+  </div>
+</section>

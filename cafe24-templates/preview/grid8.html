@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RITUAL — 8px Grid Sample</title>
+  <link rel="stylesheet" href="../skin/ritual/css/style.css">
+  <style>
+    .grid-doc {
+      padding: var(--space-6) 0 var(--space-4);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: var(--space-6);
+    }
+    .grid-doc h1 {
+      font-family: var(--font-display);
+      font-size: 40px;
+      margin: 0 0 var(--space-2);
+    }
+    .scale {
+      display: grid;
+      gap: var(--space-1);
+      margin-top: var(--space-4);
+    }
+    .scale-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 48px;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scale-bar {
+      height: var(--space-3);
+      background: var(--accent);
+      opacity: 0.85;
+    }
+    .col-demo {
+      margin-top: var(--space-4);
+    }
+    .col-demo .cell {
+      min-height: var(--space-8);
+      background: var(--accent-soft);
+      border: 1px solid rgb(47 93 80 / 25%);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body class="is-grid">
+  <div class="ritual-grid-toolbar" role="group" aria-label="Grid tools">
+    <button type="button" id="btn-grid" class="is-on">8px Grid</button>
+    <button type="button" id="btn-cols">12 Col</button>
+  </div>
+
+  <div id="ritual-topbar"></div>
+  <header class="ritual-header">
+    <div class="ritual-wrap ritual-header__inner">
+      <button type="button" class="ritual-menu-btn" aria-label="메뉴"><span></span><span></span><span></span></button>
+      <a class="ritual-logo" href="./index.html">RITUAL</a>
+      <nav class="ritual-nav">
+        <a href="./grid8.html">8px</a>
+        <a href="./index.html">홈</a>
+        <a href="./detail.html">상세</a>
+      </nav>
+      <div class="ritual-utils">
+        <a href="./index.html">기본 프리뷰</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ritual-wrap">
+    <section class="grid-doc">
+      <p class="ritual-eyebrow">Design system</p>
+      <h1>8px Grid Sample</h1>
+      <p class="ritual-desc">
+        모든 여백·갭·컴포넌트 높이를 8의 배수로 맞춘 RITUAL 고도화 샘플입니다.
+        우측 하단에서 8px 베이스라인·12컬럼 오버레이를 켜고 끌 수 있습니다.
+      </p>
+
+      <div class="scale" aria-label="Spacing scale">
+        <div class="scale-row"><span>1 · 8</span><div class="scale-bar" style="width:8px"></div><span>8</span></div>
+        <div class="scale-row"><span>2 · 16</span><div class="scale-bar" style="width:16px"></div><span>16</span></div>
+        <div class="scale-row"><span>3 · 24</span><div class="scale-bar" style="width:24px"></div><span>24</span></div>
+        <div class="scale-row"><span>4 · 32</span><div class="scale-bar" style="width:32px"></div><span>32</span></div>
+        <div class="scale-row"><span>5 · 40</span><div class="scale-bar" style="width:40px"></div><span>40</span></div>
+        <div class="scale-row"><span>6 · 48</span><div class="scale-bar" style="width:48px"></div><span>48</span></div>
+        <div class="scale-row"><span>8 · 64</span><div class="scale-bar" style="width:64px"></div><span>64</span></div>
+        <div class="scale-row"><span>9 · 72</span><div class="scale-bar" style="width:72px"></div><span>72</span></div>
+      </div>
+
+      <div class="col-demo ritual-cols" id="col-demo" hidden>
+        <div class="cell ritual-span-1" style="grid-column:span 1">1</div>
+        <div class="cell" style="grid-column:span 1">2</div>
+        <div class="cell" style="grid-column:span 1">3</div>
+        <div class="cell" style="grid-column:span 1">4</div>
+        <div class="cell" style="grid-column:span 1">5</div>
+        <div class="cell" style="grid-column:span 1">6</div>
+        <div class="cell" style="grid-column:span 1">7</div>
+        <div class="cell" style="grid-column:span 1">8</div>
+        <div class="cell" style="grid-column:span 1">9</div>
+        <div class="cell" style="grid-column:span 1">10</div>
+        <div class="cell" style="grid-column:span 1">11</div>
+        <div class="cell" style="grid-column:span 1">12</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="ritual-hero">
+    <div class="ritual-hero__media" aria-hidden="true"></div>
+    <div class="ritual-hero__veil" aria-hidden="true"></div>
+    <div class="ritual-wrap ritual-hero__copy">
+      <p class="ritual-hero__brand">RITUAL</p>
+      <p class="ritual-hero__lead">바르기 전에, 오늘의 순서를 고르세요.</p>
+      <a class="ritual-btn ritual-btn--ghost ritual-hero__cta" href="#ritual-steps">루틴 살펴보기</a>
+    </div>
+  </section>
+
+  <section class="ritual-section">
+    <div class="ritual-wrap">
+      <div class="ritual-section__head">
+        <div>
+          <p class="ritual-eyebrow">Concern</p>
+          <h2 class="ritual-title">피부 고민부터</h2>
+        </div>
+      </div>
+      <div class="ritual-chips" id="ritual-concerns"></div>
+    </div>
+  </section>
+
+  <section class="ritual-section" id="ritual-steps" style="padding-top:0">
+    <div class="ritual-wrap">
+      <div class="ritual-section__head">
+        <div>
+          <p class="ritual-eyebrow">Routine</p>
+          <h2 class="ritual-title">오늘의 루틴</h2>
+          <p class="ritual-desc">갭 16px · 카드 패딩 32×24 · 최소 높이 224px (28×8)</p>
+        </div>
+      </div>
+      <div class="ritual-steps" id="ritual-steps-grid"></div>
+    </div>
+  </section>
+
+  <section class="ritual-section" style="background:#efeae2">
+    <div class="ritual-wrap" data-ritual-tabs>
+      <div class="ritual-section__head">
+        <div>
+          <p class="ritual-eyebrow">Products</p>
+          <h2 class="ritual-title">베스트 · 신상품</h2>
+          <p class="ritual-desc">4열 그리드 · gutter 16 · row gap 24</p>
+        </div>
+        <div class="ritual-tabs">
+          <button type="button" class="ritual-tab is-active" data-tab="panel-best">베스트</button>
+          <button type="button" class="ritual-tab" data-tab="panel-new">신상품</button>
+        </div>
+      </div>
+      <div class="ritual-panel" id="panel-best">
+        <div class="ritual-grid">
+          <article class="ritual-card"><a href="./detail.html"><div class="ritual-card__media"><span class="ritual-badge">18%</span><img class="ritual-card__main" src="../skin/ritual/SkinImg/p1.svg" alt=""><img class="ritual-card__alt" src="../skin/ritual/SkinImg/p2.svg" alt=""></div><p class="ritual-card__name">데일리 세럼</p><div class="ritual-card__price"><span class="strike">42,000</span><span class="sale">34,000</span></div></a></article>
+          <article class="ritual-card"><a href="./detail.html"><div class="ritual-card__media"><img class="ritual-card__main" src="../skin/ritual/SkinImg/p2.svg" alt=""></div><p class="ritual-card__name">진정 크림</p><div class="ritual-card__price"><span>28,000</span></div></a></article>
+          <article class="ritual-card"><a href="./detail.html"><div class="ritual-card__media"><img class="ritual-card__main" src="../skin/ritual/SkinImg/p3.svg" alt=""></div><p class="ritual-card__name">젤 클렌저</p><div class="ritual-card__price"><span>22,000</span></div></a></article>
+          <article class="ritual-card"><a href="./detail.html"><div class="ritual-card__media"><img class="ritual-card__main" src="../skin/ritual/SkinImg/p4.svg" alt=""></div><p class="ritual-card__name">토너 패드</p><div class="ritual-card__price"><span>26,000</span></div></a></article>
+        </div>
+      </div>
+      <div class="ritual-panel" id="panel-new" hidden>
+        <div class="ritual-grid">
+          <article class="ritual-card"><a href="./detail.html"><div class="ritual-card__media"><img class="ritual-card__main" src="../skin/ritual/SkinImg/p3.svg" alt=""></div><p class="ritual-card__name">나이트 오일</p><div class="ritual-card__price"><span>39,000</span></div></a></article>
+          <article class="ritual-card"><a href="./detail.html"><div class="ritual-card__media"><img class="ritual-card__main" src="../skin/ritual/SkinImg/p1.svg" alt=""></div><p class="ritual-card__name">미스트</p><div class="ritual-card__price"><span>19,000</span></div></a></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual-section">
+    <div class="ritual-wrap ritual-story">
+      <div class="ritual-story__media"><img id="ritual-story-image" src="../skin/ritual/SkinImg/story.svg" alt=""></div>
+      <div>
+        <p class="ritual-eyebrow">Story</p>
+        <h2 class="ritual-title" id="ritual-story-title"></h2>
+        <p class="ritual-desc" id="ritual-story-body"></p>
+        <p style="margin-top:var(--space-3)"><a id="ritual-story-link" class="ritual-btn" href="./detail.html">브랜드 이야기</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ritual-footer">
+    <div class="ritual-wrap ritual-footer__grid">
+      <div>
+        <div class="ritual-footer__brand">RITUAL</div>
+        <p>8px base · 12 columns · gutter 16 · margin 32</p>
+      </div>
+      <div><a href="./index.html">홈 프리뷰</a></div>
+      <div><a href="../docs/03-design-spec.md">디자인 스펙</a></div>
+    </div>
+  </footer>
+
+  <script>
+    window.RITUAL_CONFIG = {
+      brandName: "RITUAL",
+      topbarText: "8px grid sample · gutter 16 · margin 32",
+      hero: {
+        brand: "RITUAL",
+        lead: "바르기 전에, 오늘의 순서를 고르세요.",
+        ctaLabel: "루틴 살펴보기",
+        ctaHref: "#ritual-steps",
+        slides: ["../skin/ritual/SkinImg/hero-1.svg", "../skin/ritual/SkinImg/hero-2.svg"]
+      },
+      concerns: [
+        { label: "수분", href: "#" },
+        { label: "진정", href: "#" },
+        { label: "각질", href: "#" },
+        { label: "탄력", href: "#" },
+        { label: "모공", href: "#" }
+      ],
+      ritualSteps: [
+        { num: "01", title: "씻기", desc: "잔여물만 남기지 않게, 가볍게.", href: "#" },
+        { num: "02", title: "정돈", desc: "다음 단계가 잘 스며들도록.", href: "#" },
+        { num: "03", title: "보습", desc: "하루의 마지막 레이어.", href: "#" }
+      ],
+      story: {
+        title: "제형부터 보여주는 상세",
+        body: "용기 사진 다음에, 펴 바른 결을 둡니다. 여백은 모두 8의 배수입니다.",
+        href: "./detail.html",
+        image: "../skin/ritual/SkinImg/story.svg"
+      },
+      detailCommonImages: { top: "", bottom: "" },
+      consult: { label: "카카오 상담", href: "" }
+    };
+
+    (function () {
+      var btnGrid = document.getElementById("btn-grid");
+      var btnCols = document.getElementById("btn-cols");
+      var colDemo = document.getElementById("col-demo");
+      btnGrid.addEventListener("click", function () {
+        document.body.classList.toggle("is-grid");
+        btnGrid.classList.toggle("is-on", document.body.classList.contains("is-grid"));
+      });
+      btnCols.addEventListener("click", function () {
+        var on = colDemo.hasAttribute("hidden");
+        if (on) colDemo.removeAttribute("hidden");
+        else colDemo.setAttribute("hidden", "");
+        btnCols.classList.toggle("is-on", on);
+      });
+    })();
+  </script>
+  <script src="../skin/ritual/js/script.js"></script>
+</body>
+</html>

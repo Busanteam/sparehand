@@ -1,0 +1,64 @@
+<!--@layout(/layout/layout.html)-->
+
+<div class="ritual-wrap">
+  <header class="ritual-list-head">
+    <p class="ritual-eyebrow">Shop</p>
+    <h1 class="ritual-title" module="product_headcategory">{$title_text}</h1>
+    <p class="ritual-desc">피부 루틴에 맞는 제품을 고르세요.</p>
+  </header>
+
+  <div class="ritual-grid" module="product_listnormal">
+    <div class="ritual-card">
+      <a href="{$link_product_detail}">
+        <div class="ritual-card__media">
+          <span class="ritual-badge" style="{$discount_status}">{$discount_rate}%</span>
+          <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+          <img class="ritual-card__alt" src="{$img_tiny_add1}" alt="">
+        </div>
+        <p class="ritual-card__name">{$product_name}</p>
+        <div class="ritual-card__price">
+          <span class="strike">{$product_price}</span>
+          <span class="sale">{$product_sale_price}</span>
+        </div>
+      </a>
+    </div>
+    <div class="ritual-card">
+      <a href="{$link_product_detail}">
+        <div class="ritual-card__media">
+          <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+          <img class="ritual-card__alt" src="{$img_tiny_add1}" alt="">
+        </div>
+        <p class="ritual-card__name">{$product_name}</p>
+        <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+      </a>
+    </div>
+    <div class="ritual-card">
+      <a href="{$link_product_detail}">
+        <div class="ritual-card__media">
+          <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+        </div>
+        <p class="ritual-card__name">{$product_name}</p>
+        <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+      </a>
+    </div>
+    <div class="ritual-card">
+      <a href="{$link_product_detail}">
+        <div class="ritual-card__media">
+          <img class="ritual-card__main" src="{$image_medium}" alt="{$product_name}">
+        </div>
+        <p class="ritual-card__name">{$product_name}</p>
+        <div class="ritual-card__price"><span>{$product_sale_price}</span></div>
+      </a>
+    </div>
+  </div>
+
+  <div module="product_normalpaging" style="margin:40px 0;text-align:center">
+    <a href="{$param_prev}">&lt;</a>
+    <ol style="display:inline-flex;gap:8px;list-style:none;padding:0;margin:0 12px">
+      <li><a href="{$param}">{$page_number}</a></li>
+      <li><a href="{$param}">{$page_number}</a></li>
+      <li><a href="{$param}">{$page_number}</a></li>
+    </ol>
+    <a href="{$param_next}">&gt;</a>
+  </div>
+</div>
