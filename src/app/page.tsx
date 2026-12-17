@@ -126,42 +126,42 @@ export default function HomePage() {
 
         <section id="range" className="mx-auto max-w-6xl px-6 pb-16">
           <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight sm:text-4xl">
-            {c.rangeTitle}
+            {t.offer.title}
           </h2>
-          <p className="mt-3 max-w-2xl text-[var(--muted)]">{c.rangeLead}</p>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div>
-              <h3 className="text-sm font-semibold tracking-wide text-[var(--accent)] uppercase">
-                {c.yesTitle}
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {t.scope.included.map((item) => (
-                  <li key={item.title} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
-                    <p className="font-semibold text-[var(--ink)]">{item.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-sm font-semibold tracking-wide text-[var(--warn)] uppercase">
-                {c.noTitle}
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {t.scope.notIncluded.map((item) => (
-                  <li key={item.title} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
-                    <p className="font-semibold text-[var(--ink)]">{item.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <p className="mt-3 max-w-2xl text-[var(--muted)]">{t.offer.lead}</p>
+          <div className="mt-10 space-y-10">
+            {t.offer.groups.map((group) => (
+              <div key={group.title}>
+                <h3 className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
+                  {group.title}
+                </h3>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item.title}
+                      className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5"
+                    >
+                      <p className="font-semibold text-[var(--ink)]">{item.title}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-          <p className="mt-6 text-sm text-[var(--muted)]">
-            <Link href="/whats-included" className="font-semibold text-[var(--accent)] hover:underline">
-              {t.scope.title}
-            </Link>
-          </p>
+          <div className="mt-12">
+            <h3 className="text-sm font-semibold tracking-wide text-[var(--warn)] uppercase">
+              {c.noTitle}
+            </h3>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              {t.scope.notIncluded.map((item) => (
+                <li key={item.title} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5">
+                  <p className="font-semibold text-[var(--ink)]">{item.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section id="examples" className="mx-auto max-w-6xl px-6 pb-16">
