@@ -15,6 +15,7 @@
 # UI 프리뷰 (카페24 모듈 없이 레이아웃 확인)
 python3 -m http.server 8765
 # → http://127.0.0.1:8765/preview/index.html
+# → http://127.0.0.1:8765/preview/grid8.html  (8px 그리드 고도화 샘플)
 ```
 
 샘플몰 적용: `skin/ritual/` 전체를 카페24 스마트디자인 스킨으로 업로드 → [`docs/04-qa-checklist.md`](./docs/04-qa-checklist.md) → [`listing/registration-checklist.md`](./listing/registration-checklist.md).
