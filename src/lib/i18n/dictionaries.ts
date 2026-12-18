@@ -485,6 +485,22 @@ const enAU: Dictionary = {
         limit: "We do not look up a supplier’s live price. If the rate is not on your list, the line stays blank.",
       },
       {
+        id: "website",
+        title: "A homepage and a shorter path",
+        why: "We ship the pages. A visitor can see what the company does and how to ask.",
+        before: [
+          "The company explains its work in a long chat message.",
+          "The site is one old page. On a phone the text runs off the side, and the way to ask is a phone number buried at the bottom.",
+        ],
+        after: [
+          { label: "Home", value: "What they do, in one sentence" },
+          { label: "Path", value: "Services, then examples, then a request" },
+          { label: "On a phone", value: "The same pages, without sideways scrolling" },
+          { label: "Languages", value: "Korean and English" },
+        ],
+        limit: "We change the screens. A logo or a printed brand book, with no pages to ship, is separate from this work.",
+      },
+      {
         id: "shop",
         title: "A shop on Cafe24",
         why: "The storefront is ours to design. Payment, hosting, and order records stay on Cafe24.",
@@ -562,6 +578,13 @@ const enAU: Dictionary = {
           { title: "Several notes, one decision list", body: "People may write differently. Decisions and tasks are gathered once. If two notes disagree, both stay visible." },
           { title: "Owners only when named", body: "A task gets an owner or a date only when a note actually names them." },
           { title: "Approval with a name", body: "A request can move from submitted to reviewed to approved, with the person who approved it stored." },
+        ],
+      },
+      {
+        title: "Websites and screens",
+        items: [
+          { title: "A company homepage", body: "Pages that say what the company does, show the work, and give a way to ask. They can be read on a phone, in Korean and English when needed." },
+          { title: "Clearer screens and shorter paths", body: "We reorder a page, remove extra steps, and make the type readable on a site or app we can edit. The result is the screens people use, not a logo file on its own." },
         ],
       },
       {
@@ -1178,6 +1201,22 @@ const ko: Dictionary = {
         limit: "공급사 실시간 가격은 찾지 않습니다. 단가표에 없는 항목은 빈칸으로 둡니다.",
       },
       {
+        id: "website",
+        title: "홈페이지와 더 짧은 길",
+        why: "페이지를 만들어서 올립니다. 방문자는 하는 일과 문의 방법을 바로 봅니다.",
+        before: [
+          "하는 일을 긴 대화 메시지로만 설명합니다.",
+          "사이트는 예전 페이지 하나입니다. 휴대폰에서는 글이 옆으로 나가고, 문의는 맨 아래 전화번호뿐입니다.",
+        ],
+        after: [
+          { label: "첫 화면", value: "하는 일을 한 문장으로" },
+          { label: "길", value: "서비스, 그다음 예시, 그다음 의뢰" },
+          { label: "휴대폰", value: "같은 페이지를 옆으로 밀지 않고 읽음" },
+          { label: "언어", value: "한국어와 영어" },
+        ],
+        limit: "바꾸는 것은 화면입니다. 올릴 페이지가 없는 로고나 인쇄 브랜드는 이 일과 별개입니다.",
+      },
+      {
         id: "shop",
         title: "카페24 위의 쇼핑몰",
         why: "화면은 우리가 맞춥니다. 결제, 호스팅, 주문 기록은 카페24에 둡니다.",
@@ -1255,6 +1294,13 @@ const ko: Dictionary = {
           { title: "여러 메모, 하나의 결정", body: "글 습관이 달라도 결정과 할 일은 한 목록입니다. 두 메모가 다르면 둘 다 남깁니다." },
           { title: "이름이 있을 때만 담당", body: "할 일의 담당과 기한은 메모에 실제로 적힌 경우에만 채웁니다." },
           { title: "이름이 남는 승인", body: "요청이 접수, 검토, 승인으로 넘어가고, 승인한 사람이 기록됩니다." },
+        ],
+      },
+      {
+        title: "홈페이지와 화면",
+        items: [
+          { title: "회사 홈페이지", body: "회사가 하는 일, 작업 사례, 문의로 가는 길을 페이지로 만듭니다. 휴대폰에서 읽을 수 있고, 필요하면 한국어와 영어를 함께 둡니다." },
+          { title: "화면과 동선의 개선", body: "고칠 수 있는 사이트나 앱에서 페이지 순서를 바꾸고, 단계를 줄이고, 글자가 읽히게 만듭니다. 결과는 사람이 쓰는 화면입니다. 화면 없는 로고 파일만은 이 일이 아닙니다." },
         ],
       },
       {
